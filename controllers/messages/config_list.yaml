@@ -1,25 +1,12 @@
-# ===================================
-#  List Behavior Config
-# ===================================
-
 list: $/livstag/neobaraka/models/message/columns.yaml
-filter: config_filter.yaml
 modelClass: Livstag\Neobaraka\Models\Message
-
-title: livstag.neobaraka::lang.messages.list_title
-recordUrl: livstag/neobaraka/messages/update/:id
-noRecordsMessage: backend::lang.list.no_records
-recordsPerPage: 25
+title: Messages
+noRecordsMessage: 'backend::lang.list.no_records'
 showSetup: true
-showSorting: true
-
-defaultSort:
-    column: id
-    direction: desc
-
 showCheckboxes: true
-
+recordsPerPage: 20
 toolbar:
     buttons: list_toolbar
     search:
-        prompt: backend::lang.list.search_prompt
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'livstag/neobaraka/messages/update/:id'

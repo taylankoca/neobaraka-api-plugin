@@ -1,29 +1,22 @@
 <?php Block::put('breadcrumb') ?>
     <ul>
-        <li><a href="<?= Backend::url('livstag/neobaraka/followers') ?>"><?= e(trans('livstag.neobaraka::lang.followers.menu_label')) ?></a></li>
+        <li><a href="<?= Backend::url('livstag/neobaraka/followers') ?>">Followers</a></li>
         <li><?= e($this->pageTitle) ?></li>
     </ul>
 <?php Block::endPut() ?>
 
 <?php if (!$this->fatalError): ?>
 
-    <?= Form::open(['class' => 'layout']) ?>
-
-        <div class="layout-row">
-            <?= $this->formRender() ?>
-        </div>
-
-        <div class="form-buttons">
-            <a href="<?= Backend::url('livstag/neobaraka/followers') ?>" class="btn btn-default">
-                <?= e(trans('livstag.neobaraka::lang.followers.return_to_list')) ?>
-            </a>
-        </div>
-
-    <?= Form::close() ?>
+    <div class="form-preview">
+        <?= $this->formRenderPreview() ?>
+    </div>
 
 <?php else: ?>
-
     <p class="flash-message static error"><?= e($this->fatalError) ?></p>
-    <p><a href="<?= Backend::url('livstag/neobaraka/followers') ?>" class="btn btn-default"><?= e(trans('livstag.neobaraka::lang.followers.return_to_list')) ?></a></p>
-
 <?php endif ?>
+
+<p>
+    <a href="<?= Backend::url('livstag/neobaraka/followers') ?>" class="btn btn-default oc-icon-chevron-left">
+        <?= e(trans('backend::lang.form.return_to_list')) ?>
+    </a>
+</p>

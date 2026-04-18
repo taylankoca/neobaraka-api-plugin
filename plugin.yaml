@@ -1,6 +1,66 @@
 plugin:
-    name: livstag.neobaraka::lang.plugin.name
-    description: livstag.neobaraka::lang.plugin.description
+    name: 'livstag.neobaraka::lang.plugin.name'
+    description: 'livstag.neobaraka::lang.plugin.description'
     author: Livstag
     icon: icon-book
-    homepage: 'https://neobaraka.com'
+    homepage: ''
+permissions:
+    neobaraka:
+        tab: 'livstag.neobaraka::lang.neobaraka.neobaraka'
+        label: 'livstag.neobaraka::lang.neobaraka.manage_neobaraka'
+navigation:
+    neobaraka:
+        label: 'livstag.neobaraka::lang.neobaraka.neobaraka'
+        url: livstag/neobaraka/titles
+        icon: icon-book
+        permissions:
+            - neobaraka
+        sideMenu:
+            titles:
+                label: 'livstag.neobaraka::lang.neobaraka.titles'
+                url: livstag/neobaraka/titles
+                icon: icon-tags
+                permissions:
+                    - neobaraka
+            entries:
+                label: 'livstag.neobaraka::lang.neobaraka.entries'
+                url: livstag/neobaraka/entries
+                icon: icon-pencil
+                permissions:
+                    - neobaraka
+            entryvotes:
+                label: 'livstag.neobaraka::lang.neobaraka.entryvotes'
+                url: livstag/neobaraka/entryvotes
+                icon: icon-thumbs-up
+                permissions:
+                    - neobaraka
+            favorites:
+                label: 'livstag.neobaraka::lang.neobaraka.favorites'
+                url: livstag/neobaraka/favorites
+                icon: icon-star
+                permissions:
+                    - neobaraka
+            users:
+                label: 'livstag.neobaraka::lang.neobaraka.users'
+                url: livstag/neobaraka/users
+                icon: icon-users
+                permissions:
+                    - neobaraka
+            followers:
+                label: 'livstag.neobaraka::lang.neobaraka.followers'
+                url: livstag/neobaraka/followers
+                icon: icon-user-plus
+                permissions:
+                    - neobaraka
+            messages:
+                label: 'livstag.neobaraka::lang.neobaraka.messages'
+                url: livstag/neobaraka/messages
+                icon: icon-envelope
+                permissions:
+                    - neobaraka
+            notifications:
+                label: 'livstag.neobaraka::lang.neobaraka.notifications'
+                url: livstag/neobaraka/notifications
+                icon: icon-bell
+                permissions:
+                    - neobaraka

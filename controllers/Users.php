@@ -3,21 +3,16 @@
 use Backend\Classes\Controller;
 use BackendMenu;
 
-/**
- * Yazarlar (Users) backend controller'ı.
- * RainLab Builder konvansiyonuyla FormController + ListController davranışlarını uygular.
- */
 class Users extends Controller
 {
-    public $implement = [
-        \Backend\Behaviors\FormController::class,
-        \Backend\Behaviors\ListController::class,
-    ];
+    public $implement = ['Backend\Behaviors\ListController', 'Backend\Behaviors\FormController'];
 
-    public $formConfig = 'config_form.yaml';
     public $listConfig = 'config_list.yaml';
+    public $formConfig = 'config_form.yaml';
 
-    public $requiredPermissions = ['livstag.neobaraka.access_users'];
+    public $requiredPermissions = [
+        'neobaraka'
+    ];
 
     public function __construct()
     {

@@ -1,50 +1,28 @@
-# ===================================
-#  Column Definitions
-# ===================================
-
 columns:
     id:
-        label: livstag.neobaraka::lang.common.id
+        label: 'livstag.neobaraka::lang.neobaraka.id'
         type: number
-        searchable: false
-        sortable: true
-        cssClass: list-cell-width-50
-
     username:
-        label: livstag.neobaraka::lang.users.username
+        label: 'livstag.neobaraka::lang.neobaraka.username'
+        type: text
         searchable: true
-        sortable: true
-
     email:
-        label: livstag.neobaraka::lang.users.email
+        label: 'livstag.neobaraka::lang.neobaraka.email'
+        type: text
         searchable: true
-        sortable: true
-
     full_name:
-        label: livstag.neobaraka::lang.users.full_name
+        label: 'livstag.neobaraka::lang.neobaraka.full_name'
+        type: text
         searchable: true
-
     dept:
-        label: livstag.neobaraka::lang.users.dept
-        sortable: true
-
-    grad_year:
-        label: livstag.neobaraka::lang.users.grad_year
-        sortable: true
-        invisible: true
-
+        label: 'livstag.neobaraka::lang.neobaraka.dept'
+        type: text
     role:
-        label: livstag.neobaraka::lang.users.role
-        sortable: true
-
+        label: 'livstag.neobaraka::lang.neobaraka.role'
+        type: text
     created_at:
-        label: livstag.neobaraka::lang.common.created_at
+        label: 'livstag.neobaraka::lang.neobaraka.created_at'
         type: datetime
-        invisible: true
-        sortable: true
-
     updated_at:
-        label: livstag.neobaraka::lang.common.updated_at
+        label: 'livstag.neobaraka::lang.neobaraka.updated_at'
         type: datetime
-        invisible: true
-        sortable: true

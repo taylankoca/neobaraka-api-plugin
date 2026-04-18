@@ -3,19 +3,21 @@
 use Schema;
 use October\Rain\Database\Updates\Migration;
 
-class CreateMessagesTable extends Migration
+class BuilderTableCreateLivstagNeobarakaMessages extends Migration
 {
     public function up()
     {
-        Schema::create('livstag_neobaraka_messages', function ($table) {
+        Schema::create('livstag_neobaraka_messages', function($table)
+        {
             $table->engine = 'InnoDB';
-            $table->bigIncrements('id');
-            $table->unsignedBigInteger('sender_id');
-            $table->unsignedBigInteger('receiver_id');
+            $table->increments('id')->unsigned();
+            $table->integer('sender_id')->unsigned();
+            $table->integer('receiver_id')->unsigned();
             $table->text('content');
-            $table->boolean('is_read')->default(false);
+            $table->boolean('is_read')->default(0);
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
+            $table->timestamp('deleted_at')->nullable();
 
             $table->index('sender_id');
             $table->index('receiver_id');

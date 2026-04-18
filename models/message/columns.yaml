@@ -1,32 +1,26 @@
 columns:
     id:
-        label: livstag.neobaraka::lang.common.id
+        label: 'livstag.neobaraka::lang.neobaraka.id'
         type: number
-        sortable: true
-        cssClass: list-cell-width-50
-
     sender:
-        label: livstag.neobaraka::lang.messages.sender
+        label: 'livstag.neobaraka::lang.neobaraka.sender'
         relation: sender
         select: username
         searchable: true
-
     receiver:
-        label: livstag.neobaraka::lang.messages.receiver
+        label: 'livstag.neobaraka::lang.neobaraka.receiver'
         relation: receiver
         select: username
         searchable: true
-
-    content_excerpt:
-        label: livstag.neobaraka::lang.messages.content
-        sortable: false
-
+    content:
+        label: 'livstag.neobaraka::lang.neobaraka.content'
+        type: text
     is_read:
-        label: livstag.neobaraka::lang.messages.is_read
+        label: 'livstag.neobaraka::lang.neobaraka.is_read'
         type: switch
-        sortable: true
-
     created_at:
-        label: livstag.neobaraka::lang.common.created_at
+        label: 'livstag.neobaraka::lang.neobaraka.created_at'
         type: datetime
-        sortable: true
+    updated_at:
+        label: 'livstag.neobaraka::lang.neobaraka.updated_at'
+        type: datetime

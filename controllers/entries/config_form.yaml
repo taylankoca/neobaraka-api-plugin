@@ -1,20 +1,10 @@
-# ===================================
-#  Form Behavior Config
-# ===================================
-
-name: livstag.neobaraka::lang.entries.label
+name: Entries
 form: $/livstag/neobaraka/models/entry/fields.yaml
 modelClass: Livstag\Neobaraka\Models\Entry
-
 defaultRedirect: livstag/neobaraka/entries
-
 create:
-    redirect: livstag/neobaraka/entries/update/:id
+    redirect: 'livstag/neobaraka/entries/update/:id'
     redirectClose: livstag/neobaraka/entries
-
 update:
     redirect: livstag/neobaraka/entries
     redirectClose: livstag/neobaraka/entries
-
-preview:
-    title: livstag.neobaraka::lang.entries.label

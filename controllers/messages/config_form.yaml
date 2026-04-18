@@ -1,20 +1,10 @@
-# ===================================
-#  Form Behavior Config
-# ===================================
-
-name: livstag.neobaraka::lang.messages.label
+name: Messages
 form: $/livstag/neobaraka/models/message/fields.yaml
 modelClass: Livstag\Neobaraka\Models\Message
-
 defaultRedirect: livstag/neobaraka/messages
-
 create:
-    redirect: livstag/neobaraka/messages/update/:id
+    redirect: 'livstag/neobaraka/messages/update/:id'
     redirectClose: livstag/neobaraka/messages
-
 update:
     redirect: livstag/neobaraka/messages
     redirectClose: livstag/neobaraka/messages
-
-preview:
-    title: livstag.neobaraka::lang.messages.label

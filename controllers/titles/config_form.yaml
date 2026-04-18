@@ -1,20 +1,10 @@
-# ===================================
-#  Form Behavior Config
-# ===================================
-
-name: livstag.neobaraka::lang.titles.label
+name: Titles
 form: $/livstag/neobaraka/models/title/fields.yaml
 modelClass: Livstag\Neobaraka\Models\Title
-
 defaultRedirect: livstag/neobaraka/titles
-
 create:
-    redirect: livstag/neobaraka/titles/update/:id
+    redirect: 'livstag/neobaraka/titles/update/:id'
     redirectClose: livstag/neobaraka/titles
-
 update:
     redirect: livstag/neobaraka/titles
     redirectClose: livstag/neobaraka/titles
-
-preview:
-    title: livstag.neobaraka::lang.titles.label

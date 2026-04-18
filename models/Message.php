@@ -1,35 +1,39 @@
 <?php namespace Livstag\Neobaraka\Models;
 
 use Model;
+use Livstag\Neobaraka\Models\User;
 
 /**
- * İki kullanıcı arasındaki özel mesaj.
+ * Model
  */
 class Message extends Model
 {
     use \October\Rain\Database\Traits\Validation;
+    
+    use \October\Rain\Database\Traits\SoftDelete;
 
-    public $table = 'livstag_neobaraka_messages';
-
-    protected $fillable = ['sender_id', 'receiver_id', 'content', 'is_read'];
-
+    protected $dates = ['deleted_at'];
     protected $casts = ['is_read' => 'boolean'];
 
+
+    /**
+     * @var string The database table used by the model.
+     */
+    public $table = 'livstag_neobaraka_messages';
+
+    /**
+     * @var array Validation rules
+     */
     public $rules = [
-        'sender_id'   => 'required|integer|exists:livstag_neobaraka_users,id',
-        'receiver_id' => 'required|integer|exists:livstag_neobaraka_users,id|different:sender_id',
-        'content'     => 'required|min:1|max:5000',
     ];
 
+    /**
+     * @var array Model relationships
+     */
     public $belongsTo = [
         'sender'   => [User::class, 'key' => 'sender_id'],
         'receiver' => [User::class, 'key' => 'receiver_id'],
     ];
-
-    public function getContentExcerptAttribute()
-    {
-        return mb_substr((string) $this->content, 0, 60) . (mb_strlen((string) $this->content) > 60 ? '…' : '');
-    }
 
     public function toPublicArray()
     {

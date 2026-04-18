@@ -1,35 +1,37 @@
 <?php namespace Livstag\Neobaraka\Models;
 
 use Model;
+use Livstag\Neobaraka\Models\Entry;
+use Livstag\Neobaraka\Models\User;
 
 /**
- * Entry oyları. (entry_id, user_id) çifti uniktir.
- * vote_type yalnızca 'up' veya 'down' olabilir.
+ * Model
  */
 class EntryVote extends Model
 {
     use \October\Rain\Database\Traits\Validation;
+    
+    use \October\Rain\Database\Traits\SoftDelete;
 
+    protected $dates = ['deleted_at'];
+
+
+    /**
+     * @var string The database table used by the model.
+     */
     public $table = 'livstag_neobaraka_entry_votes';
 
-    protected $fillable = ['entry_id', 'user_id', 'vote_type'];
-
+    /**
+     * @var array Validation rules
+     */
     public $rules = [
-        'entry_id'  => 'required|integer|exists:livstag_neobaraka_entries,id',
-        'user_id'   => 'required|integer|exists:livstag_neobaraka_users,id',
-        'vote_type' => 'required|in:up,down',
     ];
 
+    /**
+     * @var array Model relationships
+     */
     public $belongsTo = [
         'entry' => [Entry::class, 'key' => 'entry_id'],
         'user'  => [User::class, 'key' => 'user_id'],
     ];
-
-    public static function getVoteTypeOptions()
-    {
-        return [
-            'up'   => 'livstag.neobaraka::lang.entryvotes.vote_up',
-            'down' => 'livstag.neobaraka::lang.entryvotes.vote_down',
-        ];
-    }
 }

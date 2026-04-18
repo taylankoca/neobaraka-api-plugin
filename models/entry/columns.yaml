@@ -1,41 +1,23 @@
-# ===================================
-#  Column Definitions
-# ===================================
-
 columns:
     id:
-        label: livstag.neobaraka::lang.common.id
+        label: 'livstag.neobaraka::lang.neobaraka.id'
         type: number
-        sortable: true
-        cssClass: list-cell-width-50
-
     title:
-        label: livstag.neobaraka::lang.entries.title_relation
+        label: 'livstag.neobaraka::lang.neobaraka.title'
         relation: title
         select: title
         searchable: true
-        sortable: false
-
     author:
-        label: livstag.neobaraka::lang.entries.author
+        label: 'livstag.neobaraka::lang.neobaraka.author'
         relation: author
         select: username
         searchable: true
-        sortable: false
-
-    content_excerpt:
-        label: livstag.neobaraka::lang.entries.content
-        searchable: false
-        sortable: false
-
-    vote_score:
-        label: livstag.neobaraka::lang.entries.votes
-        type: number
-        searchable: false
-        sortable: false
-        cssClass: list-cell-width-100
-
+    content:
+        label: 'livstag.neobaraka::lang.neobaraka.content'
+        type: text
     created_at:
-        label: livstag.neobaraka::lang.common.created_at
+        label: 'livstag.neobaraka::lang.neobaraka.created_at'
         type: datetime
-        sortable: true
+    updated_at:
+        label: 'livstag.neobaraka::lang.neobaraka.updated_at'
+        type: datetime

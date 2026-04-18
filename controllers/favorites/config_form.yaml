@@ -1,20 +1,10 @@
-# ===================================
-#  Form Behavior Config
-# ===================================
-
-name: livstag.neobaraka::lang.favorites.label
+name: Favorites
 form: $/livstag/neobaraka/models/favorite/fields.yaml
 modelClass: Livstag\Neobaraka\Models\Favorite
-
 defaultRedirect: livstag/neobaraka/favorites
-
 create:
-    redirect: livstag/neobaraka/favorites/update/:id
+    redirect: 'livstag/neobaraka/favorites/update/:id'
     redirectClose: livstag/neobaraka/favorites
-
 update:
     redirect: livstag/neobaraka/favorites
     redirectClose: livstag/neobaraka/favorites
-
-preview:
-    title: livstag.neobaraka::lang.favorites.label

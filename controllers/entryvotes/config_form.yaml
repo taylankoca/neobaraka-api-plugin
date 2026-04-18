@@ -1,20 +1,10 @@
-# ===================================
-#  Form Behavior Config
-# ===================================
-
-name: livstag.neobaraka::lang.entryvotes.label
+name: Entry Votes
 form: $/livstag/neobaraka/models/entryvote/fields.yaml
 modelClass: Livstag\Neobaraka\Models\EntryVote
-
 defaultRedirect: livstag/neobaraka/entryvotes
-
 create:
-    redirect: livstag/neobaraka/entryvotes/update/:id
+    redirect: 'livstag/neobaraka/entryvotes/update/:id'
     redirectClose: livstag/neobaraka/entryvotes
-
 update:
     redirect: livstag/neobaraka/entryvotes
     redirectClose: livstag/neobaraka/entryvotes
-
-preview:
-    title: livstag.neobaraka::lang.entryvotes.label

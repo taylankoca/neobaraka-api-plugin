@@ -5,37 +5,18 @@ use BackendMenu;
 
 class Entries extends Controller
 {
-    public $implement = [
-        \Backend\Behaviors\FormController::class,
-        \Backend\Behaviors\ListController::class,
-    ];
+    public $implement = ['Backend\Behaviors\ListController', 'Backend\Behaviors\FormController'];
 
-    public $formConfig = 'config_form.yaml';
     public $listConfig = 'config_list.yaml';
+    public $formConfig = 'config_form.yaml';
 
-    public $requiredPermissions = ['livstag.neobaraka.access_entries'];
+    public $requiredPermissions = [
+        'neobaraka'
+    ];
 
     public function __construct()
     {
         parent::__construct();
         BackendMenu::setContext('Livstag.Neobaraka', 'neobaraka', 'entries');
-    }
-
-    /**
-     * Diğer kullanıcıların entry'lerini düzenleme/silme yetkisi yoksa
-     * listeyi sahip olduklarına filtrele.
-     */
-    public function listExtendQuery($query)
-    {
-        if (!$this->user->hasAnyAccess(['livstag.neobaraka.moderate_entries'])) {
-            $query->where('author_id', $this->user->id);
-        }
-    }
-
-    public function formExtendQuery($query)
-    {
-        if (!$this->user->hasAnyAccess(['livstag.neobaraka.moderate_entries'])) {
-            $query->where('author_id', $this->user->id);
-        }
     }
 }

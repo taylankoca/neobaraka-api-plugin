@@ -3,16 +3,17 @@
 use Schema;
 use October\Rain\Database\Updates\Migration;
 
-class CreateUsersTable extends Migration
+class BuilderTableCreateLivstagNeobarakaUsers extends Migration
 {
     public function up()
     {
-        Schema::create('livstag_neobaraka_users', function ($table) {
+        Schema::create('livstag_neobaraka_users', function($table)
+        {
             $table->engine = 'InnoDB';
-            $table->bigIncrements('id');
+            $table->increments('id')->unsigned();
             $table->string('username', 50);
             $table->string('email', 255);
-            $table->string('password_hash', 255);
+            $table->string('password', 255);
             $table->string('full_name', 100)->nullable();
             $table->string('dept', 100)->nullable();
             $table->string('grad_year', 4)->nullable();
@@ -20,6 +21,7 @@ class CreateUsersTable extends Migration
             $table->string('role', 20)->default('yazar');
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
+            $table->timestamp('deleted_at')->nullable();
 
             $table->unique('username');
             $table->unique('email');

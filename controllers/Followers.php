@@ -5,15 +5,14 @@ use BackendMenu;
 
 class Followers extends Controller
 {
-    public $implement = [
-        \Backend\Behaviors\FormController::class,
-        \Backend\Behaviors\ListController::class,
-    ];
+    public $implement = ['Backend\Behaviors\ListController', 'Backend\Behaviors\FormController'];
 
-    public $formConfig = 'config_form.yaml';
     public $listConfig = 'config_list.yaml';
+    public $formConfig = 'config_form.yaml';
 
-    public $requiredPermissions = ['livstag.neobaraka.access_followers'];
+    public $requiredPermissions = [
+        'neobaraka'
+    ];
 
     public function __construct()
     {

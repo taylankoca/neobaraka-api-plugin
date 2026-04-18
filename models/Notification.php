@@ -1,28 +1,35 @@
 <?php namespace Livstag\Neobaraka\Models;
 
 use Model;
+use Livstag\Neobaraka\Models\User;
 
 /**
- * Bildirim kuyruğu.
- *
- * type alanı: 'vote', 'fav', 'mention', 'message', 'follow'.
- * reference_id ilgili entry / mesaj / user id'sini gösterebilir.
+ * Model
  */
 class Notification extends Model
 {
     use \October\Rain\Database\Traits\Validation;
+    
+    use \October\Rain\Database\Traits\SoftDelete;
 
-    public $table = 'livstag_neobaraka_notifications';
-
-    protected $fillable = ['user_id', 'actor_id', 'type', 'reference_id', 'content', 'is_read'];
-
+    protected $dates = ['deleted_at'];
     protected $casts = ['is_read' => 'boolean'];
 
+
+    /**
+     * @var string The database table used by the model.
+     */
+    public $table = 'livstag_neobaraka_notifications';
+
+    /**
+     * @var array Validation rules
+     */
     public $rules = [
-        'user_id' => 'required|integer|exists:livstag_neobaraka_users,id',
-        'type'    => 'required|in:vote,fav,mention,message,follow',
     ];
 
+    /**
+     * @var array Model relationships
+     */
     public $belongsTo = [
         'user'  => [User::class, 'key' => 'user_id'],
         'actor' => [User::class, 'key' => 'actor_id'],
@@ -31,11 +38,11 @@ class Notification extends Model
     public static function getTypeOptions()
     {
         return [
-            'vote'    => 'livstag.neobaraka::lang.notifications.type_vote',
-            'fav'     => 'livstag.neobaraka::lang.notifications.type_fav',
-            'mention' => 'livstag.neobaraka::lang.notifications.type_mention',
-            'message' => 'livstag.neobaraka::lang.notifications.type_message',
-            'follow'  => 'livstag.neobaraka::lang.notifications.type_follow',
+            'vote'    => 'livstag.neobaraka::lang.neobaraka.type_vote',
+            'fav'     => 'livstag.neobaraka::lang.neobaraka.type_fav',
+            'mention' => 'livstag.neobaraka::lang.neobaraka.type_mention',
+            'message' => 'livstag.neobaraka::lang.neobaraka.type_message',
+            'follow'  => 'livstag.neobaraka::lang.neobaraka.type_follow',
         ];
     }
 

@@ -1,16 +1,38 @@
-fields:
-    follower_id:
-        label: livstag.neobaraka::lang.followers.follower
-        span: left
-        type: relation
-        nameFrom: username
-        emptyOption: '— —'
-        required: true
-
-    followed_id:
-        label: livstag.neobaraka::lang.followers.followed
-        span: right
-        type: relation
-        nameFrom: username
-        emptyOption: '— —'
-        required: true
+tabs:
+    fields:
+        id:
+            label: 'livstag.neobaraka::lang.neobaraka.id'
+            span: full
+            disabled: 1
+            type: number
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        follower:
+            label: 'livstag.neobaraka::lang.neobaraka.follower'
+            nameFrom: username
+            descriptionFrom: email
+            list: $/livstag/neobaraka/models/user/columns.yaml
+            span: auto
+            type: recordfinder
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        followed:
+            label: 'livstag.neobaraka::lang.neobaraka.followed'
+            nameFrom: username
+            descriptionFrom: email
+            list: $/livstag/neobaraka/models/user/columns.yaml
+            span: auto
+            type: recordfinder
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        created_at:
+            label: 'livstag.neobaraka::lang.neobaraka.created_at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        updated_at:
+            label: 'livstag.neobaraka::lang.neobaraka.updated_at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'

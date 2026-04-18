@@ -1,27 +1,49 @@
-fields:
-    sender_id:
-        label: livstag.neobaraka::lang.messages.sender
-        span: left
-        type: relation
-        nameFrom: username
-        emptyOption: '— —'
-        required: true
-
-    receiver_id:
-        label: livstag.neobaraka::lang.messages.receiver
-        span: right
-        type: relation
-        nameFrom: username
-        emptyOption: '— —'
-        required: true
-
-    content:
-        label: livstag.neobaraka::lang.messages.content
-        type: textarea
-        size: large
-        required: true
-
-    is_read:
-        label: livstag.neobaraka::lang.messages.is_read
-        type: switch
-        default: 0
+tabs:
+    fields:
+        id:
+            label: 'livstag.neobaraka::lang.neobaraka.id'
+            span: full
+            disabled: 1
+            type: number
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        sender:
+            label: 'livstag.neobaraka::lang.neobaraka.sender'
+            nameFrom: username
+            descriptionFrom: email
+            list: $/livstag/neobaraka/models/user/columns.yaml
+            span: auto
+            type: recordfinder
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        receiver:
+            label: 'livstag.neobaraka::lang.neobaraka.receiver'
+            nameFrom: username
+            descriptionFrom: email
+            list: $/livstag/neobaraka/models/user/columns.yaml
+            span: auto
+            type: recordfinder
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        content:
+            label: 'livstag.neobaraka::lang.neobaraka.content'
+            span: full
+            type: textarea
+            size: large
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        is_read:
+            label: 'livstag.neobaraka::lang.neobaraka.is_read'
+            span: auto
+            type: checkbox
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        created_at:
+            label: 'livstag.neobaraka::lang.neobaraka.created_at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        updated_at:
+            label: 'livstag.neobaraka::lang.neobaraka.updated_at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'

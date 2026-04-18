@@ -1,28 +1,22 @@
 columns:
     id:
-        label: livstag.neobaraka::lang.common.id
+        label: 'livstag.neobaraka::lang.neobaraka.id'
         type: number
-        sortable: true
-        cssClass: list-cell-width-50
-
     entry:
-        label: livstag.neobaraka::lang.entryvotes.entry
+        label: 'livstag.neobaraka::lang.neobaraka.entry'
         relation: entry
         select: id
-        sortable: false
-
     user:
-        label: livstag.neobaraka::lang.entryvotes.user
+        label: 'livstag.neobaraka::lang.neobaraka.author'
         relation: user
         select: username
         searchable: true
-        sortable: false
-
     vote_type:
-        label: livstag.neobaraka::lang.entryvotes.vote_type
-        sortable: true
-
+        label: 'livstag.neobaraka::lang.neobaraka.vote_type'
+        type: text
     created_at:
-        label: livstag.neobaraka::lang.common.created_at
+        label: 'livstag.neobaraka::lang.neobaraka.created_at'
         type: datetime
-        sortable: true
+    updated_at:
+        label: 'livstag.neobaraka::lang.neobaraka.updated_at'
+        type: datetime

@@ -1,23 +1,34 @@
 <?php namespace Livstag\Neobaraka\Models;
 
 use Model;
+use Livstag\Neobaraka\Models\User;
 
 /**
- * Takip ilişkisi. (follower_id, followed_id) çifti uniktir.
+ * Model
  */
 class Follower extends Model
 {
     use \October\Rain\Database\Traits\Validation;
+    
+    use \October\Rain\Database\Traits\SoftDelete;
 
+    protected $dates = ['deleted_at'];
+
+
+    /**
+     * @var string The database table used by the model.
+     */
     public $table = 'livstag_neobaraka_followers';
 
-    protected $fillable = ['follower_id', 'followed_id'];
-
+    /**
+     * @var array Validation rules
+     */
     public $rules = [
-        'follower_id' => 'required|integer|exists:livstag_neobaraka_users,id',
-        'followed_id' => 'required|integer|exists:livstag_neobaraka_users,id|different:follower_id',
     ];
 
+    /**
+     * @var array Model relationships
+     */
     public $belongsTo = [
         'follower' => [User::class, 'key' => 'follower_id'],
         'followed' => [User::class, 'key' => 'followed_id'],

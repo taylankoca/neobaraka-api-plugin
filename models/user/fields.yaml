@@ -1,65 +1,74 @@
-# ===================================
-#  Field Definitions
-# ===================================
-
-fields:
-    username:
-        label: livstag.neobaraka::lang.users.username
-        comment: livstag.neobaraka::lang.users.username_comment
-        span: left
-        type: text
-        required: true
-
-    email:
-        label: livstag.neobaraka::lang.users.email
-        span: right
-        type: text
-        required: true
-
 tabs:
     fields:
-        full_name:
-            tab: livstag.neobaraka::lang.users.tab_profile
-            label: livstag.neobaraka::lang.users.full_name
-            span: left
-            type: text
-
-        role:
-            tab: livstag.neobaraka::lang.users.tab_account
-            label: livstag.neobaraka::lang.users.role
-            span: right
-            type: dropdown
-            default: yazar
-
-        dept:
-            tab: livstag.neobaraka::lang.users.tab_profile
-            label: livstag.neobaraka::lang.users.dept
-            comment: livstag.neobaraka::lang.users.dept_comment
-            span: left
-            type: text
-
-        grad_year:
-            tab: livstag.neobaraka::lang.users.tab_profile
-            label: livstag.neobaraka::lang.users.grad_year
-            span: right
+        id:
+            label: 'livstag.neobaraka::lang.neobaraka.id'
+            span: full
+            disabled: 1
             type: number
-            cssClass: field-tiny
-
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        username:
+            label: 'livstag.neobaraka::lang.neobaraka.username'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        email:
+            label: 'livstag.neobaraka::lang.neobaraka.email'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        full_name:
+            label: 'livstag.neobaraka::lang.neobaraka.full_name'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        role:
+            label: 'livstag.neobaraka::lang.neobaraka.role'
+            options:
+                yazar: 'livstag.neobaraka::lang.neobaraka.role_yazar'
+                moderator: 'livstag.neobaraka::lang.neobaraka.role_moderator'
+                admin: 'livstag.neobaraka::lang.neobaraka.role_admin'
+            default: yazar
+            showSearch: true
+            span: auto
+            type: dropdown
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        dept:
+            label: 'livstag.neobaraka::lang.neobaraka.dept'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        grad_year:
+            label: 'livstag.neobaraka::lang.neobaraka.grad_year'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
         bio:
-            tab: livstag.neobaraka::lang.users.tab_profile
-            label: livstag.neobaraka::lang.users.bio
+            label: 'livstag.neobaraka::lang.neobaraka.bio'
+            span: full
             type: textarea
             size: small
-
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
         password:
-            tab: livstag.neobaraka::lang.users.tab_security
-            label: livstag.neobaraka::lang.users.password
-            comment: livstag.neobaraka::lang.users.password_comment
-            span: left
+            label: 'livstag.neobaraka::lang.neobaraka.password'
+            span: auto
             type: password
-
+            tab: 'livstag.neobaraka::lang.neobaraka.security'
         password_confirmation:
-            tab: livstag.neobaraka::lang.users.tab_security
-            label: livstag.neobaraka::lang.users.password_confirmation
-            span: right
+            label: 'livstag.neobaraka::lang.neobaraka.password_confirmation'
+            span: auto
             type: password
+            tab: 'livstag.neobaraka::lang.neobaraka.security'
+        created_at:
+            label: 'livstag.neobaraka::lang.neobaraka.created_at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.meta'
+        updated_at:
+            label: 'livstag.neobaraka::lang.neobaraka.updated_at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.meta'

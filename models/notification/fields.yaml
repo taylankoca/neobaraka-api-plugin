@@ -1,37 +1,67 @@
-fields:
-    user_id:
-        label: livstag.neobaraka::lang.notifications.user
-        span: left
-        type: relation
-        nameFrom: username
-        emptyOption: '— —'
-        required: true
-
-    actor_id:
-        label: livstag.neobaraka::lang.notifications.actor
-        span: right
-        type: relation
-        nameFrom: username
-        emptyOption: '— —'
-
-    type:
-        label: livstag.neobaraka::lang.notifications.type
-        span: left
-        type: dropdown
-        default: vote
-        required: true
-
-    reference_id:
-        label: livstag.neobaraka::lang.notifications.reference_id
-        span: right
-        type: number
-
-    content:
-        label: livstag.neobaraka::lang.notifications.content
-        type: textarea
-        size: small
-
-    is_read:
-        label: livstag.neobaraka::lang.notifications.is_read
-        type: switch
-        default: 0
+tabs:
+    fields:
+        id:
+            label: 'livstag.neobaraka::lang.neobaraka.id'
+            span: full
+            disabled: 1
+            type: number
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        user:
+            label: 'livstag.neobaraka::lang.neobaraka.author'
+            nameFrom: username
+            descriptionFrom: email
+            list: $/livstag/neobaraka/models/user/columns.yaml
+            span: auto
+            type: recordfinder
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        actor:
+            label: 'livstag.neobaraka::lang.neobaraka.actor'
+            nameFrom: username
+            descriptionFrom: email
+            list: $/livstag/neobaraka/models/user/columns.yaml
+            span: auto
+            type: recordfinder
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        type:
+            label: 'livstag.neobaraka::lang.neobaraka.type'
+            options:
+                vote: 'livstag.neobaraka::lang.neobaraka.type_vote'
+                fav: 'livstag.neobaraka::lang.neobaraka.type_fav'
+                mention: 'livstag.neobaraka::lang.neobaraka.type_mention'
+                message: 'livstag.neobaraka::lang.neobaraka.type_message'
+                follow: 'livstag.neobaraka::lang.neobaraka.type_follow'
+            default: vote
+            showSearch: true
+            span: auto
+            type: dropdown
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        reference_id:
+            label: 'livstag.neobaraka::lang.neobaraka.reference_id'
+            span: auto
+            type: number
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        content:
+            label: 'livstag.neobaraka::lang.neobaraka.content'
+            span: full
+            type: textarea
+            size: small
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        is_read:
+            label: 'livstag.neobaraka::lang.neobaraka.is_read'
+            span: auto
+            type: checkbox
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        created_at:
+            label: 'livstag.neobaraka::lang.neobaraka.created_at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        updated_at:
+            label: 'livstag.neobaraka::lang.neobaraka.updated_at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'

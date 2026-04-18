@@ -1,24 +1,35 @@
 <?php namespace Livstag\Neobaraka\Models;
 
 use Model;
+use Livstag\Neobaraka\Models\Title;
+use Livstag\Neobaraka\Models\User;
 
 /**
- * Bir başlığın altına yazar tarafından girilen içerik.
+ * Model
  */
 class Entry extends Model
 {
     use \October\Rain\Database\Traits\Validation;
+    
+    use \October\Rain\Database\Traits\SoftDelete;
 
+    protected $dates = ['deleted_at'];
+
+
+    /**
+     * @var string The database table used by the model.
+     */
     public $table = 'livstag_neobaraka_entries';
 
-    protected $fillable = ['title_id', 'author_id', 'content'];
-
+    /**
+     * @var array Validation rules
+     */
     public $rules = [
-        'title_id'  => 'required|integer|exists:livstag_neobaraka_titles,id',
-        'author_id' => 'required|integer|exists:livstag_neobaraka_users,id',
-        'content'   => 'required|min:1|max:10000',
     ];
 
+    /**
+     * @var array Model relationships
+     */
     public $belongsTo = [
         'title'  => [Title::class, 'key' => 'title_id'],
         'author' => [User::class, 'key' => 'author_id'],
@@ -31,19 +42,9 @@ class Entry extends Model
 
     public function getVoteScoreAttribute()
     {
-        $up = EntryVote::where('entry_id', $this->id)->where('vote_type', 'up')->count();
+        $up   = EntryVote::where('entry_id', $this->id)->where('vote_type', 'up')->count();
         $down = EntryVote::where('entry_id', $this->id)->where('vote_type', 'down')->count();
         return $up - $down;
-    }
-
-    public function voteScore()
-    {
-        return $this->getVoteScoreAttribute();
-    }
-
-    public function getContentExcerptAttribute()
-    {
-        return mb_substr((string) $this->content, 0, 80) . (mb_strlen((string) $this->content) > 80 ? '…' : '');
     }
 
     public function toPublicArray()
@@ -56,7 +57,7 @@ class Entry extends Model
             'authorDept'     => $author ? $author->dept : null,
             'authorGradYear' => $author ? $author->grad_year : null,
             'date'           => $this->created_at,
-            'votes'          => $this->voteScore(),
+            'votes'          => $this->getVoteScoreAttribute(),
         ];
     }
 }
