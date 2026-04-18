@@ -1,0 +1,22 @@
+columns:
+    id:
+        label: livstag.neobaraka::lang.common.id
+        type: number
+        sortable: true
+        cssClass: list-cell-width-50
+
+    user:
+        label: livstag.neobaraka::lang.favorites.user
+        relation: user
+        select: username
+        searchable: true
+
+    entry:
+        label: livstag.neobaraka::lang.favorites.entry
+        relation: entry
+        select: id
+
+    created_at:
+        label: livstag.neobaraka::lang.common.created_at
+        type: datetime
+        sortable: true

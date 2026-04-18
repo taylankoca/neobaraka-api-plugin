@@ -1,0 +1,65 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+fields:
+    username:
+        label: livstag.neobaraka::lang.users.username
+        comment: livstag.neobaraka::lang.users.username_comment
+        span: left
+        type: text
+        required: true
+
+    email:
+        label: livstag.neobaraka::lang.users.email
+        span: right
+        type: text
+        required: true
+
+tabs:
+    fields:
+        full_name:
+            tab: livstag.neobaraka::lang.users.tab_profile
+            label: livstag.neobaraka::lang.users.full_name
+            span: left
+            type: text
+
+        role:
+            tab: livstag.neobaraka::lang.users.tab_account
+            label: livstag.neobaraka::lang.users.role
+            span: right
+            type: dropdown
+            default: yazar
+
+        dept:
+            tab: livstag.neobaraka::lang.users.tab_profile
+            label: livstag.neobaraka::lang.users.dept
+            comment: livstag.neobaraka::lang.users.dept_comment
+            span: left
+            type: text
+
+        grad_year:
+            tab: livstag.neobaraka::lang.users.tab_profile
+            label: livstag.neobaraka::lang.users.grad_year
+            span: right
+            type: number
+            cssClass: field-tiny
+
+        bio:
+            tab: livstag.neobaraka::lang.users.tab_profile
+            label: livstag.neobaraka::lang.users.bio
+            type: textarea
+            size: small
+
+        password:
+            tab: livstag.neobaraka::lang.users.tab_security
+            label: livstag.neobaraka::lang.users.password
+            comment: livstag.neobaraka::lang.users.password_comment
+            span: left
+            type: password
+
+        password_confirmation:
+            tab: livstag.neobaraka::lang.users.tab_security
+            label: livstag.neobaraka::lang.users.password_confirmation
+            span: right
+            type: password

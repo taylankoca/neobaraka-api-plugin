@@ -1,0 +1,25 @@
+# ===================================
+#  List Behavior Config
+# ===================================
+
+list: $/livstag/neobaraka/models/favorite/columns.yaml
+filter: config_filter.yaml
+modelClass: Livstag\Neobaraka\Models\Favorite
+
+title: livstag.neobaraka::lang.favorites.list_title
+recordUrl: livstag/neobaraka/favorites/update/:id
+noRecordsMessage: backend::lang.list.no_records
+recordsPerPage: 25
+showSetup: true
+showSorting: true
+
+defaultSort:
+    column: id
+    direction: desc
+
+showCheckboxes: true
+
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: backend::lang.list.search_prompt

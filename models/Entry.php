@@ -7,11 +7,17 @@ use Model;
  */
 class Entry extends Model
 {
+    use \October\Rain\Database\Traits\Validation;
+
     public $table = 'livstag_neobaraka_entries';
 
     protected $fillable = ['title_id', 'author_id', 'content'];
 
-    public $timestamps = false;
+    public $rules = [
+        'title_id'  => 'required|integer|exists:livstag_neobaraka_titles,id',
+        'author_id' => 'required|integer|exists:livstag_neobaraka_users,id',
+        'content'   => 'required|min:1|max:10000',
+    ];
 
     public $belongsTo = [
         'title'  => [Title::class, 'key' => 'title_id'],
@@ -23,11 +29,21 @@ class Entry extends Model
         'favorites' => [Favorite::class, 'key' => 'entry_id'],
     ];
 
-    public function voteScore()
+    public function getVoteScoreAttribute()
     {
         $up = EntryVote::where('entry_id', $this->id)->where('vote_type', 'up')->count();
         $down = EntryVote::where('entry_id', $this->id)->where('vote_type', 'down')->count();
         return $up - $down;
+    }
+
+    public function voteScore()
+    {
+        return $this->getVoteScoreAttribute();
+    }
+
+    public function getContentExcerptAttribute()
+    {
+        return mb_substr((string) $this->content, 0, 80) . (mb_strlen((string) $this->content) > 80 ? '…' : '');
     }
 
     public function toPublicArray()

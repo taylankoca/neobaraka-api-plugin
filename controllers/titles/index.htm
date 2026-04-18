@@ -1,0 +1,15 @@
+<?php Block::put('breadcrumb') ?>
+    <ul>
+        <li><a href="<?= Backend::url('livstag/neobaraka/titles') ?>"><?= e(trans('livstag.neobaraka::lang.titles.menu_label')) ?></a></li>
+    </ul>
+<?php Block::endPut() ?>
+
+<div class="control-toolbar">
+    <?= $this->listRenderToolbar() ?>
+</div>
+
+<div class="control-filter-container">
+    <?= $this->listRenderFilter() ?>
+</div>
+
+<?= $this->listRender() ?>

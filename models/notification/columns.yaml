@@ -1,0 +1,37 @@
+columns:
+    id:
+        label: livstag.neobaraka::lang.common.id
+        type: number
+        sortable: true
+        cssClass: list-cell-width-50
+
+    user:
+        label: livstag.neobaraka::lang.notifications.user
+        relation: user
+        select: username
+        searchable: true
+
+    actor:
+        label: livstag.neobaraka::lang.notifications.actor
+        relation: actor
+        select: username
+        searchable: true
+
+    type:
+        label: livstag.neobaraka::lang.notifications.type
+        sortable: true
+
+    reference_id:
+        label: livstag.neobaraka::lang.notifications.reference_id
+        type: number
+        invisible: true
+
+    is_read:
+        label: livstag.neobaraka::lang.notifications.is_read
+        type: switch
+        sortable: true
+
+    created_at:
+        label: livstag.neobaraka::lang.common.created_at
+        type: datetime
+        sortable: true

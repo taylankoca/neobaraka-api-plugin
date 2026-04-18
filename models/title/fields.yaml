@@ -1,0 +1,27 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+fields:
+    title:
+        label: livstag.neobaraka::lang.titles.title
+        placeholder: livstag.neobaraka::lang.titles.title_placeholder
+        span: left
+        type: text
+        required: true
+
+    slug:
+        label: livstag.neobaraka::lang.titles.slug
+        comment: livstag.neobaraka::lang.titles.slug_comment
+        span: right
+        type: text
+        preset:
+            field: title
+            type: slug
+
+    created_by:
+        label: livstag.neobaraka::lang.titles.creator
+        type: relation
+        nameFrom: username
+        emptyOption: '— —'
+        required: true

@@ -1,0 +1,28 @@
+columns:
+    id:
+        label: livstag.neobaraka::lang.common.id
+        type: number
+        sortable: true
+        cssClass: list-cell-width-50
+
+    entry:
+        label: livstag.neobaraka::lang.entryvotes.entry
+        relation: entry
+        select: id
+        sortable: false
+
+    user:
+        label: livstag.neobaraka::lang.entryvotes.user
+        relation: user
+        select: username
+        searchable: true
+        sortable: false
+
+    vote_type:
+        label: livstag.neobaraka::lang.entryvotes.vote_type
+        sortable: true
+
+    created_at:
+        label: livstag.neobaraka::lang.common.created_at
+        type: datetime
+        sortable: true

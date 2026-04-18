@@ -1,0 +1,16 @@
+fields:
+    follower_id:
+        label: livstag.neobaraka::lang.followers.follower
+        span: left
+        type: relation
+        nameFrom: username
+        emptyOption: '— —'
+        required: true
+
+    followed_id:
+        label: livstag.neobaraka::lang.followers.followed
+        span: right
+        type: relation
+        nameFrom: username
+        emptyOption: '— —'
+        required: true

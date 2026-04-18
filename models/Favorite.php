@@ -8,11 +8,16 @@ use Model;
  */
 class Favorite extends Model
 {
+    use \October\Rain\Database\Traits\Validation;
+
     public $table = 'livstag_neobaraka_favorites';
 
     protected $fillable = ['user_id', 'entry_id'];
 
-    public $timestamps = false;
+    public $rules = [
+        'user_id'  => 'required|integer|exists:livstag_neobaraka_users,id',
+        'entry_id' => 'required|integer|exists:livstag_neobaraka_entries,id',
+    ];
 
     public $belongsTo = [
         'user'  => [User::class, 'key' => 'user_id'],

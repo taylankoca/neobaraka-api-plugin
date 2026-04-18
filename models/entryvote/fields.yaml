@@ -1,0 +1,22 @@
+fields:
+    entry_id:
+        label: livstag.neobaraka::lang.entryvotes.entry
+        span: left
+        type: relation
+        nameFrom: id
+        emptyOption: '— —'
+        required: true
+
+    user_id:
+        label: livstag.neobaraka::lang.entryvotes.user
+        span: right
+        type: relation
+        nameFrom: username
+        emptyOption: '— —'
+        required: true
+
+    vote_type:
+        label: livstag.neobaraka::lang.entryvotes.vote_type
+        type: dropdown
+        default: up
+        required: true

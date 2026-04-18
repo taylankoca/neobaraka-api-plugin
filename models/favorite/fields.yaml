@@ -1,0 +1,16 @@
+fields:
+    user_id:
+        label: livstag.neobaraka::lang.favorites.user
+        span: left
+        type: relation
+        nameFrom: username
+        emptyOption: '— —'
+        required: true
+
+    entry_id:
+        label: livstag.neobaraka::lang.favorites.entry
+        span: right
+        type: relation
+        nameFrom: id
+        emptyOption: '— —'
+        required: true

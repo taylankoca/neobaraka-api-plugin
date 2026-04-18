@@ -1,0 +1,25 @@
+# ===================================
+#  List Behavior Config
+# ===================================
+
+list: $/livstag/neobaraka/models/follower/columns.yaml
+filter: config_filter.yaml
+modelClass: Livstag\Neobaraka\Models\Follower
+
+title: livstag.neobaraka::lang.followers.list_title
+recordUrl: livstag/neobaraka/followers/update/:id
+noRecordsMessage: backend::lang.list.no_records
+recordsPerPage: 25
+showSetup: true
+showSorting: true
+
+defaultSort:
+    column: id
+    direction: desc
+
+showCheckboxes: true
+
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: backend::lang.list.search_prompt

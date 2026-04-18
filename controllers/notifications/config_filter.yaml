@@ -1,0 +1,5 @@
+# ===================================
+#  Filter Scope Config
+# ===================================
+
+scopes: $/livstag/neobaraka/models/notification/scopes.yaml

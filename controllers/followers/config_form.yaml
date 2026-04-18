@@ -1,0 +1,20 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+name: livstag.neobaraka::lang.followers.label
+form: $/livstag/neobaraka/models/follower/fields.yaml
+modelClass: Livstag\Neobaraka\Models\Follower
+
+defaultRedirect: livstag/neobaraka/followers
+
+create:
+    redirect: livstag/neobaraka/followers/update/:id
+    redirectClose: livstag/neobaraka/followers
+
+update:
+    redirect: livstag/neobaraka/followers
+    redirectClose: livstag/neobaraka/followers
+
+preview:
+    title: livstag.neobaraka::lang.followers.label

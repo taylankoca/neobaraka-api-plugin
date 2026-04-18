@@ -1,0 +1,23 @@
+columns:
+    id:
+        label: livstag.neobaraka::lang.common.id
+        type: number
+        sortable: true
+        cssClass: list-cell-width-50
+
+    follower:
+        label: livstag.neobaraka::lang.followers.follower
+        relation: follower
+        select: username
+        searchable: true
+
+    followed:
+        label: livstag.neobaraka::lang.followers.followed
+        relation: followed
+        select: username
+        searchable: true
+
+    created_at:
+        label: livstag.neobaraka::lang.common.created_at
+        type: datetime
+        sortable: true

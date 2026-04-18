@@ -8,19 +8,22 @@ class CreateUsersTable extends Migration
     public function up()
     {
         Schema::create('livstag_neobaraka_users', function ($table) {
+            $table->engine = 'InnoDB';
             $table->bigIncrements('id');
-            $table->string('username', 50)->unique();
-            $table->string('email', 255)->unique();
+            $table->string('username', 50);
+            $table->string('email', 255);
             $table->string('password_hash', 255);
             $table->string('full_name', 100)->nullable();
             $table->string('dept', 100)->nullable();
             $table->string('grad_year', 4)->nullable();
             $table->text('bio')->nullable();
             $table->string('role', 20)->default('yazar');
-            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('created_at')->nullable();
+            $table->timestamp('updated_at')->nullable();
 
-            $table->index('username');
-            $table->index('email');
+            $table->unique('username');
+            $table->unique('email');
+            $table->index('role');
         });
     }
 

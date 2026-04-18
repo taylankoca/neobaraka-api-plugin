@@ -1,6 +1,6 @@
 plugin:
-    name: 'NeoBaraka API'
-    description: 'NeoBaraka sözlük platformu için REST API çekirdeği (kullanıcılar, başlıklar, entry''ler, oylama, favoriler, mesajlaşma, bildirimler).'
+    name: livstag.neobaraka::lang.plugin.name
+    description: livstag.neobaraka::lang.plugin.description
     author: Livstag
     icon: icon-book
     homepage: 'https://neobaraka.com'

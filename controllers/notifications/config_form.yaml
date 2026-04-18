@@ -1,0 +1,20 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+name: livstag.neobaraka::lang.notifications.label
+form: $/livstag/neobaraka/models/notification/fields.yaml
+modelClass: Livstag\Neobaraka\Models\Notification
+
+defaultRedirect: livstag/neobaraka/notifications
+
+create:
+    redirect: livstag/neobaraka/notifications/update/:id
+    redirectClose: livstag/neobaraka/notifications
+
+update:
+    redirect: livstag/neobaraka/notifications
+    redirectClose: livstag/neobaraka/notifications
+
+preview:
+    title: livstag.neobaraka::lang.notifications.label

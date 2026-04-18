@@ -1,0 +1,27 @@
+scopes:
+    type:
+        label: livstag.neobaraka::lang.notifications.type
+        type: group
+        conditions: "type in (:filtered)"
+        options:
+            vote: livstag.neobaraka::lang.notifications.type_vote
+            fav: livstag.neobaraka::lang.notifications.type_fav
+            mention: livstag.neobaraka::lang.notifications.type_mention
+            message: livstag.neobaraka::lang.notifications.type_message
+            follow: livstag.neobaraka::lang.notifications.type_follow
+
+    is_read:
+        label: livstag.neobaraka::lang.notifications.is_read
+        type: checkbox
+        conditions: is_read = 1
+
+    user:
+        label: livstag.neobaraka::lang.notifications.user
+        modelClass: Livstag\Neobaraka\Models\User
+        conditions: "user_id in (:filtered)"
+        nameFrom: username
+
+    created_at:
+        label: livstag.neobaraka::lang.common.created_at
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'

@@ -1,0 +1,26 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+fields:
+    title_id:
+        label: livstag.neobaraka::lang.entries.title_relation
+        span: left
+        type: relation
+        nameFrom: title
+        emptyOption: '— —'
+        required: true
+
+    author_id:
+        label: livstag.neobaraka::lang.entries.author
+        span: right
+        type: relation
+        nameFrom: username
+        emptyOption: '— —'
+        required: true
+
+    content:
+        label: livstag.neobaraka::lang.entries.content
+        type: textarea
+        size: huge
+        required: true

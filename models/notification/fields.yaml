@@ -1,0 +1,37 @@
+fields:
+    user_id:
+        label: livstag.neobaraka::lang.notifications.user
+        span: left
+        type: relation
+        nameFrom: username
+        emptyOption: '— —'
+        required: true
+
+    actor_id:
+        label: livstag.neobaraka::lang.notifications.actor
+        span: right
+        type: relation
+        nameFrom: username
+        emptyOption: '— —'
+
+    type:
+        label: livstag.neobaraka::lang.notifications.type
+        span: left
+        type: dropdown
+        default: vote
+        required: true
+
+    reference_id:
+        label: livstag.neobaraka::lang.notifications.reference_id
+        span: right
+        type: number
+
+    content:
+        label: livstag.neobaraka::lang.notifications.content
+        type: textarea
+        size: small
+
+    is_read:
+        label: livstag.neobaraka::lang.notifications.is_read
+        type: switch
+        default: 0

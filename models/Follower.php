@@ -7,11 +7,16 @@ use Model;
  */
 class Follower extends Model
 {
+    use \October\Rain\Database\Traits\Validation;
+
     public $table = 'livstag_neobaraka_followers';
 
     protected $fillable = ['follower_id', 'followed_id'];
 
-    public $timestamps = false;
+    public $rules = [
+        'follower_id' => 'required|integer|exists:livstag_neobaraka_users,id',
+        'followed_id' => 'required|integer|exists:livstag_neobaraka_users,id|different:follower_id',
+    ];
 
     public $belongsTo = [
         'follower' => [User::class, 'key' => 'follower_id'],

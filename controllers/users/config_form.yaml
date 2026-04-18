@@ -1,0 +1,20 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+name: livstag.neobaraka::lang.users.label
+form: $/livstag/neobaraka/models/user/fields.yaml
+modelClass: Livstag\Neobaraka\Models\User
+
+defaultRedirect: livstag/neobaraka/users
+
+create:
+    redirect: livstag/neobaraka/users/update/:id
+    redirectClose: livstag/neobaraka/users
+
+update:
+    redirect: livstag/neobaraka/users
+    redirectClose: livstag/neobaraka/users
+
+preview:
+    title: livstag.neobaraka::lang.users.label

@@ -1,5 +1,5 @@
 1.0.0:
-    - 'İlk sürüm - NeoBaraka sözlük API şeması.'
+    - 'İlk sürüm - NeoBaraka sözlük şeması.'
     - create_users_table.php
     - create_titles_table.php
     - create_entries_table.php

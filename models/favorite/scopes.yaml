@@ -1,0 +1,11 @@
+scopes:
+    user:
+        label: livstag.neobaraka::lang.favorites.user
+        modelClass: Livstag\Neobaraka\Models\User
+        conditions: "user_id in (:filtered)"
+        nameFrom: username
+
+    created_at:
+        label: livstag.neobaraka::lang.common.created_at
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'

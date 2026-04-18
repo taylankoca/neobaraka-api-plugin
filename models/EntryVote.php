@@ -8,14 +8,28 @@ use Model;
  */
 class EntryVote extends Model
 {
+    use \October\Rain\Database\Traits\Validation;
+
     public $table = 'livstag_neobaraka_entry_votes';
 
     protected $fillable = ['entry_id', 'user_id', 'vote_type'];
 
-    public $timestamps = false;
+    public $rules = [
+        'entry_id'  => 'required|integer|exists:livstag_neobaraka_entries,id',
+        'user_id'   => 'required|integer|exists:livstag_neobaraka_users,id',
+        'vote_type' => 'required|in:up,down',
+    ];
 
     public $belongsTo = [
         'entry' => [Entry::class, 'key' => 'entry_id'],
         'user'  => [User::class, 'key' => 'user_id'],
     ];
+
+    public static function getVoteTypeOptions()
+    {
+        return [
+            'up'   => 'livstag.neobaraka::lang.entryvotes.vote_up',
+            'down' => 'livstag.neobaraka::lang.entryvotes.vote_down',
+        ];
+    }
 }

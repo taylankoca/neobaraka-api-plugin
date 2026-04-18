@@ -1,0 +1,27 @@
+fields:
+    sender_id:
+        label: livstag.neobaraka::lang.messages.sender
+        span: left
+        type: relation
+        nameFrom: username
+        emptyOption: '— —'
+        required: true
+
+    receiver_id:
+        label: livstag.neobaraka::lang.messages.receiver
+        span: right
+        type: relation
+        nameFrom: username
+        emptyOption: '— —'
+        required: true
+
+    content:
+        label: livstag.neobaraka::lang.messages.content
+        type: textarea
+        size: large
+        required: true
+
+    is_read:
+        label: livstag.neobaraka::lang.messages.is_read
+        type: switch
+        default: 0
