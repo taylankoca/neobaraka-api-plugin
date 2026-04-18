@@ -1,0 +1,10 @@
+1.0.0:
+    - 'İlk sürüm - NeoBaraka sözlük API şeması.'
+    - create_users_table.php
+    - create_titles_table.php
+    - create_entries_table.php
+    - create_entry_votes_table.php
+    - create_favorites_table.php
+    - create_messages_table.php
+    - create_notifications_table.php
+    - create_followers_table.php
