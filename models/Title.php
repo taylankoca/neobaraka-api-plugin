@@ -44,4 +44,22 @@ class Title extends Model
     {
         return Entry::where('title_id', $this->id)->count();
     }
+
+    /**
+     * ASCII slug for API title creation (Turkish characters included).
+     */
+    public static function makeSlug($title)
+    {
+        $map = [
+            'ç' => 'c', 'Ç' => 'c', 'ğ' => 'g', 'Ğ' => 'g',
+            'ı' => 'i', 'İ' => 'i', 'ö' => 'o', 'Ö' => 'o',
+            'ş' => 's', 'Ş' => 's', 'ü' => 'u', 'Ü' => 'u',
+        ];
+        $slug = strtr((string) $title, $map);
+        $slug = mb_strtolower($slug, 'UTF-8');
+        $slug = preg_replace('/[^a-z0-9]+/', '-', $slug);
+        $slug = trim((string) $slug, '-');
+
+        return $slug !== '' ? $slug : 'baslik';
+    }
 }
