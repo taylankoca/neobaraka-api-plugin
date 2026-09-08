@@ -10,13 +10,10 @@ class User extends Model
     use \October\Rain\Database\Traits\Validation;
     
     use \October\Rain\Database\Traits\SoftDelete;
-    
-    use \October\Rain\Database\Traits\Hashable;
 
     use \October\Rain\Database\Traits\Purgeable;
 
     protected $dates = ['deleted_at'];
-    protected $hashable = ['password'];
     protected $purgeable = ['password_confirmation'];
 
 
@@ -65,6 +62,37 @@ class User extends Model
             'moderator' => 'livstag.neobaraka::lang.neobaraka.role_moderator',
             'admin'     => 'livstag.neobaraka::lang.neobaraka.role_admin',
         ];
+    }
+
+    /**
+     * Hash only plain-text passwords. Already-bcrypt values (backend save /
+     * model hydration) must not be hashed again.
+     */
+    public function setPasswordAttribute($value)
+    {
+        if ($value === null || $value === '') {
+            return;
+        }
+
+        if ($this->isPasswordHashed($value)) {
+            $this->attributes['password'] = $value;
+            return;
+        }
+
+        $this->attributes['password'] = \Hash::make($value);
+    }
+
+    public function checkPassword($plain)
+    {
+        $hash = (string) ($this->attributes['password'] ?? '');
+        return $hash !== '' && \Hash::check((string) $plain, $hash);
+    }
+
+    protected function isPasswordHashed($value)
+    {
+        return is_string($value)
+            && strlen($value) === 60
+            && strpos($value, '$2y$') === 0;
     }
 
     public function toPublicArray()
