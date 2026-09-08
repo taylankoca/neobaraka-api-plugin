@@ -13,8 +13,11 @@ class User extends Model
     
     use \October\Rain\Database\Traits\Hashable;
 
+    use \October\Rain\Database\Traits\Purgeable;
+
     protected $dates = ['deleted_at'];
     protected $hashable = ['password'];
+    protected $purgeable = ['password_confirmation'];
 
 
     /**

@@ -15,6 +15,10 @@ class ApiResponse
 
     public static function methodNotAllowed()
     {
+        if (strtoupper((string) Request::method()) === 'OPTIONS') {
+            return Response::make('', 204);
+        }
+
         return self::error('Method not allowed', 'method_not_allowed', 405);
     }
 
