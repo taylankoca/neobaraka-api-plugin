@@ -45,4 +45,17 @@ class ApiResponse
         }
         return is_array($input) ? $input : [];
     }
+
+    public static function decodeLabel($value)
+    {
+        $s = str_replace('+', ' ', (string) $value);
+        for ($i = 0; $i < 2; $i++) {
+            $next = rawurldecode($s);
+            if ($next === $s) {
+                break;
+            }
+            $s = $next;
+        }
+        return str_ireplace('%20', ' ', $s);
+    }
 }
