@@ -42,7 +42,9 @@ class Notification extends Model
             'fav'     => 'livstag.neobaraka::lang.neobaraka.type_fav',
             'mention' => 'livstag.neobaraka::lang.neobaraka.type_mention',
             'message' => 'livstag.neobaraka::lang.neobaraka.type_message',
-            'follow'  => 'livstag.neobaraka::lang.neobaraka.type_follow',
+            'follow'        => 'livstag.neobaraka::lang.neobaraka.type_follow',
+            'photo_comment' => 'livstag.neobaraka::lang.neobaraka.type_photo_comment',
+            'photo_view'    => 'livstag.neobaraka::lang.neobaraka.type_photo_view',
         ];
     }
 

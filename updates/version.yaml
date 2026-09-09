@@ -24,3 +24,18 @@
 1.0.9:
     - 'Created table livstag_neobaraka_followers'
     - builder_table_create_livstag_neobaraka_followers.php
+1.0.10:
+    - 'Added facebook-style profile fields to users'
+    - builder_table_update_livstag_neobaraka_users_profile.php
+1.0.11:
+    - 'Created table livstag_neobaraka_photos'
+    - builder_table_create_livstag_neobaraka_photos.php
+1.0.12:
+    - 'Created table livstag_neobaraka_photo_comments'
+    - builder_table_create_livstag_neobaraka_photo_comments.php
+1.0.13:
+    - 'Created table livstag_neobaraka_photo_views'
+    - builder_table_create_livstag_neobaraka_photo_views.php
+1.0.14:
+    - 'Added facebook-era favorite and political profile fields'
+    - builder_table_update_livstag_neobaraka_users_profile_extras.php

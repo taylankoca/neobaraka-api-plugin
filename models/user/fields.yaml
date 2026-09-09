@@ -48,6 +48,82 @@ tabs:
             type: textarea
             size: small
             tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        relationship_status:
+            label: 'livstag.neobaraka::lang.neobaraka.relationship_status'
+            span: auto
+            type: dropdown
+            emptyOption: '—'
+            options:
+                single: 'livstag.neobaraka::lang.neobaraka.rel_single'
+                relationship: 'livstag.neobaraka::lang.neobaraka.rel_relationship'
+                complicated: 'livstag.neobaraka::lang.neobaraka.rel_complicated'
+                engaged: 'livstag.neobaraka::lang.neobaraka.rel_engaged'
+                married: 'livstag.neobaraka::lang.neobaraka.rel_married'
+                open: 'livstag.neobaraka::lang.neobaraka.rel_open'
+                looking: 'livstag.neobaraka::lang.neobaraka.rel_looking'
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        looking_for:
+            label: 'livstag.neobaraka::lang.neobaraka.looking_for'
+            span: auto
+            type: dropdown
+            emptyOption: '—'
+            options:
+                friendship: 'livstag.neobaraka::lang.neobaraka.look_friendship'
+                dating: 'livstag.neobaraka::lang.neobaraka.look_dating'
+                serious: 'livstag.neobaraka::lang.neobaraka.look_serious'
+                roommate: 'livstag.neobaraka::lang.neobaraka.look_roommate'
+                network: 'livstag.neobaraka::lang.neobaraka.look_network'
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        hometown:
+            label: 'livstag.neobaraka::lang.neobaraka.hometown'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        dorm:
+            label: 'livstag.neobaraka::lang.neobaraka.dorm'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        courses:
+            label: 'livstag.neobaraka::lang.neobaraka.courses'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        activities:
+            label: 'livstag.neobaraka::lang.neobaraka.activities'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        quote:
+            label: 'livstag.neobaraka::lang.neobaraka.quote'
+            span: full
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        website:
+            label: 'livstag.neobaraka::lang.neobaraka.website'
+            span: full
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        political_views:
+            label: 'livstag.neobaraka::lang.neobaraka.political_views'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        favorite_music:
+            label: 'livstag.neobaraka::lang.neobaraka.favorite_music'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        favorite_books:
+            label: 'livstag.neobaraka::lang.neobaraka.favorite_books'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
+        favorite_movies:
+            label: 'livstag.neobaraka::lang.neobaraka.favorite_movies'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.profile'
         password:
             label: 'livstag.neobaraka::lang.neobaraka.password'
             span: auto

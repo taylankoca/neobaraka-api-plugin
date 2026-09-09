@@ -38,6 +38,7 @@ class User extends Model
         'notifications'     => [Notification::class, 'key' => 'user_id'],
         'follows'           => [Follower::class, 'key' => 'follower_id'],
         'followers'         => [Follower::class, 'key' => 'followed_id'],
+        'photos'            => [Photo::class, 'key' => 'user_id'],
     ];
 
     public function getEntryCountAttribute()
@@ -95,18 +96,57 @@ class User extends Model
             && strpos($value, '$2y$') === 0;
     }
 
+    public static function getRelationshipStatusOptions()
+    {
+        return [
+            ''              => '—',
+            'single'        => 'livstag.neobaraka::lang.neobaraka.rel_single',
+            'relationship'  => 'livstag.neobaraka::lang.neobaraka.rel_relationship',
+            'complicated'   => 'livstag.neobaraka::lang.neobaraka.rel_complicated',
+            'engaged'       => 'livstag.neobaraka::lang.neobaraka.rel_engaged',
+            'married'       => 'livstag.neobaraka::lang.neobaraka.rel_married',
+            'open'          => 'livstag.neobaraka::lang.neobaraka.rel_open',
+            'looking'       => 'livstag.neobaraka::lang.neobaraka.rel_looking',
+        ];
+    }
+
+    public static function getLookingForOptions()
+    {
+        return [
+            ''           => '—',
+            'friendship' => 'livstag.neobaraka::lang.neobaraka.look_friendship',
+            'dating'     => 'livstag.neobaraka::lang.neobaraka.look_dating',
+            'serious'    => 'livstag.neobaraka::lang.neobaraka.look_serious',
+            'roommate'   => 'livstag.neobaraka::lang.neobaraka.look_roommate',
+            'network'    => 'livstag.neobaraka::lang.neobaraka.look_network',
+        ];
+    }
+
     public function toPublicArray()
     {
         return [
-            'id'             => (int) $this->id,
-            'username'       => $this->username,
-            'fullName'       => $this->full_name,
-            'dept'           => $this->dept,
-            'gradYear'       => $this->grad_year,
-            'bio'            => $this->bio,
-            'entryCount'     => $this->getEntryCountAttribute(),
-            'followerCount'  => $this->getFollowerCountAttribute(),
-            'followingCount' => $this->getFollowingCountAttribute(),
+            'id'                  => (int) $this->id,
+            'username'            => $this->username,
+            'fullName'            => $this->full_name,
+            'dept'                => $this->dept,
+            'gradYear'            => $this->grad_year,
+            'bio'                 => $this->bio,
+            'relationshipStatus'  => $this->relationship_status,
+            'lookingFor'          => $this->looking_for,
+            'hometown'            => $this->hometown,
+            'dorm'                => $this->dorm,
+            'courses'             => $this->courses,
+            'quote'               => $this->quote,
+            'activities'          => $this->activities,
+            'website'             => $this->website,
+            'politicalViews'      => $this->political_views,
+            'favoriteMusic'       => $this->favorite_music,
+            'favoriteBooks'       => $this->favorite_books,
+            'favoriteMovies'      => $this->favorite_movies,
+            'photoCount'          => Photo::where('user_id', $this->id)->count(),
+            'entryCount'          => $this->getEntryCountAttribute(),
+            'followerCount'       => $this->getFollowerCountAttribute(),
+            'followingCount'      => $this->getFollowingCountAttribute(),
         ];
     }
 }
