@@ -17,4 +17,12 @@ class Plugin extends PluginBase
     public function registerSettings()
     {
     }
+
+    public function registerMailTemplates()
+    {
+        return [
+            'livstag.neobaraka::mail.verify' => 'Kayıt e-posta doğrulama',
+            'livstag.neobaraka::mail.reset'  => 'Şifre sıfırlama',
+        ];
+    }
 }

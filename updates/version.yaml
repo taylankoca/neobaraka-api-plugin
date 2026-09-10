@@ -48,3 +48,6 @@
     - builder_table_create_livstag_neobaraka_entry_attachments.php
     - builder_table_create_livstag_neobaraka_attachment_comments.php
     - builder_table_create_livstag_neobaraka_attachment_views.php
+1.0.18:
+    - 'METU name-based email, verification tokens, and rate limits'
+    - builder_table_add_email_verification.php

@@ -14,7 +14,7 @@ use Livstag\Neobaraka\Models\User;
  */
 class JwtAuth
 {
-    const TOKEN_TTL = 3600 * 24 * 7;
+    const TOKEN_TTL = 3600 * 24 * 3;
 
     public static function issue($userId)
     {
@@ -62,12 +62,50 @@ class JwtAuth
             return self::failure('Kullanıcı bulunamadı.', 'unauthorized');
         }
 
+        if (self::isProtectedMutation()) {
+            if (!$user->hasVerifiedEmail()) {
+                return self::failure('E-posta adresini doğrulaman gerekiyor.', 'email_unverified', 403);
+            }
+            $uid = (int) $user->id;
+            if (RateLimit::tooMany('write:' . $uid, 40, 3600)) {
+                return self::failure('Çok sık yazıyorsun. Biraz sonra dene.', 'rate_limited', 429);
+            }
+            $created = strtotime((string) $user->created_at);
+            if ($created && (time() - $created) < 86400 && RateLimit::tooMany('newwrite:' . $uid, 8, 86400)) {
+                return self::failure('Yeni hesaplar ilk gün sınırlı. Yarın devam et.', 'rate_limited', 429);
+            }
+        }
+
         return [
             'ok' => true,
             'payload' => $payload,
             'user' => $user,
             'body' => null,
         ];
+    }
+
+    protected static function isProtectedMutation()
+    {
+        $method = strtoupper((string) Request::method());
+        if (in_array($method, ['GET', 'HEAD', 'OPTIONS'], true)) {
+            return false;
+        }
+        $path = '/' . ltrim((string) Request::path(), '/');
+        $open = [
+            '/api/v1/auth/login',
+            '/api/v1/auth/signup',
+            '/api/v1/auth/logout',
+            '/api/v1/auth/verify',
+            '/api/v1/auth/resend',
+            '/api/v1/auth/forgot',
+            '/api/v1/auth/reset',
+        ];
+        foreach ($open as $prefix) {
+            if ($path === $prefix || strpos($path, $prefix . '/') === 0) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static function blacklist(array $payload)
@@ -160,10 +198,11 @@ class JwtAuth
         return base64_decode(strtr($value, '-_', '+/'));
     }
 
-    protected static function failure($message, $code)
+    protected static function failure($message, $code, $status = 401)
     {
         return [
             'ok' => false,
+            'status' => (int) $status,
             'payload' => null,
             'user' => null,
             'body' => ['error' => $message, 'code' => $code],

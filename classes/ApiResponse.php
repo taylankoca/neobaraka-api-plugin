@@ -24,7 +24,24 @@ class ApiResponse
 
     public static function unauthorized($body = null)
     {
-        return Response::json($body ?: ['error' => 'Yetkisiz istek.', 'code' => 'unauthorized'], 401);
+        $payload = $body ?: ['error' => 'Yetkisiz istek.', 'code' => 'unauthorized'];
+        $status = 401;
+        $code = is_array($payload) ? (string) ($payload['code'] ?? '') : '';
+        if ($code === 'email_unverified') {
+            $status = 403;
+        } elseif ($code === 'rate_limited') {
+            $status = 429;
+        }
+        return Response::json($payload, $status);
+    }
+
+    public static function tooMany($message = 'Çok fazla istek. Biraz bekle.', $retryAfter = 60)
+    {
+        $retryAfter = max(1, (int) $retryAfter);
+        return Response::json(
+            ['error' => $message, 'code' => 'rate_limited', 'retryAfter' => $retryAfter],
+            429
+        )->header('Retry-After', (string) $retryAfter);
     }
 
     public static function notFound($what = 'Kaynak')

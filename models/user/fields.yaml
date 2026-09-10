@@ -16,6 +16,12 @@ tabs:
             span: auto
             type: text
             tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        email_verified_at:
+            label: 'livstag.neobaraka::lang.neobaraka.email_verified_at'
+            mode: datetime
+            span: auto
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.security'
         full_name:
             label: 'livstag.neobaraka::lang.neobaraka.full_name'
             span: auto

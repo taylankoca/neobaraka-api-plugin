@@ -23,6 +23,7 @@
         'meta' => 'Meta',
         'username' => 'Kullanıcı Adı',
         'email' => 'E-posta',
+        'email_verified_at' => 'E-posta doğrulandı',
         'password' => 'Şifre',
         'password_confirmation' => 'Şifre (tekrar)',
         'full_name' => 'Ad Soyad',

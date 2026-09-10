@@ -23,6 +23,7 @@
         'meta' => 'Meta',
         'username' => 'Username',
         'email' => 'E-mail',
+        'email_verified_at' => 'Email verified',
         'password' => 'Password',
         'password_confirmation' => 'Password (confirm)',
         'full_name' => 'Full Name',

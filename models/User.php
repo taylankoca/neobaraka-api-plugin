@@ -13,7 +13,7 @@ class User extends Model
 
     use \October\Rain\Database\Traits\Purgeable;
 
-    protected $dates = ['deleted_at'];
+    protected $dates = ['deleted_at', 'email_verified_at'];
     protected $purgeable = ['password_confirmation'];
 
 
@@ -54,6 +54,17 @@ class User extends Model
     public function getFollowingCountAttribute()
     {
         return Follower::where('follower_id', $this->id)->count();
+    }
+
+    public function hasVerifiedEmail()
+    {
+        return !empty($this->email_verified_at);
+    }
+
+    public function markEmailVerified()
+    {
+        $this->email_verified_at = date('Y-m-d H:i:s');
+        $this->save();
     }
 
     public static function getRoleOptions()
@@ -147,6 +158,7 @@ class User extends Model
             'entryCount'          => $this->getEntryCountAttribute(),
             'followerCount'       => $this->getFollowerCountAttribute(),
             'followingCount'      => $this->getFollowingCountAttribute(),
+            'emailVerified'       => $this->hasVerifiedEmail(),
         ];
     }
 }
