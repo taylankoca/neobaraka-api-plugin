@@ -1,0 +1,10 @@
+name: Attachment views
+form: $/livstag/neobaraka/models/attachmentview/fields.yaml
+modelClass: Livstag\Neobaraka\Models\AttachmentView
+defaultRedirect: livstag/neobaraka/attachmentviews
+create:
+    redirect: 'livstag/neobaraka/attachmentviews/update/:id'
+    redirectClose: livstag/neobaraka/attachmentviews
+update:
+    redirect: livstag/neobaraka/attachmentviews
+    redirectClose: livstag/neobaraka/attachmentviews

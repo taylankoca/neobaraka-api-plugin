@@ -1,0 +1,10 @@
+name: Attachment comments
+form: $/livstag/neobaraka/models/attachmentcomment/fields.yaml
+modelClass: Livstag\Neobaraka\Models\AttachmentComment
+defaultRedirect: livstag/neobaraka/attachmentcomments
+create:
+    redirect: 'livstag/neobaraka/attachmentcomments/update/:id'
+    redirectClose: livstag/neobaraka/attachmentcomments
+update:
+    redirect: livstag/neobaraka/attachmentcomments
+    redirectClose: livstag/neobaraka/attachmentcomments

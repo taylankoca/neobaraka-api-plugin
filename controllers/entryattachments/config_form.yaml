@@ -1,0 +1,10 @@
+name: Entry attachments
+form: $/livstag/neobaraka/models/entryattachment/fields.yaml
+modelClass: Livstag\Neobaraka\Models\EntryAttachment
+defaultRedirect: livstag/neobaraka/entryattachments
+create:
+    redirect: 'livstag/neobaraka/entryattachments/update/:id'
+    redirectClose: livstag/neobaraka/entryattachments
+update:
+    redirect: livstag/neobaraka/entryattachments
+    redirectClose: livstag/neobaraka/entryattachments

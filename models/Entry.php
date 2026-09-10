@@ -39,8 +39,9 @@ class Entry extends Model
     ];
 
     public $hasMany = [
-        'votes'     => [EntryVote::class, 'key' => 'entry_id'],
-        'favorites' => [Favorite::class, 'key' => 'entry_id'],
+        'votes'        => [EntryVote::class, 'key' => 'entry_id'],
+        'favorites'    => [Favorite::class, 'key' => 'entry_id'],
+        'attachments'  => [EntryAttachment::class, 'key' => 'entry_id', 'order' => 'id asc'],
     ];
 
     public $morphMany = [
@@ -125,6 +126,16 @@ class Entry extends Model
             $lastEditedAt = $this->updated_at;
         }
 
+        $attachments = [];
+        $rows = $this->relationLoaded('attachments')
+            ? $this->attachments
+            : EntryAttachment::where('entry_id', $this->id)->orderBy('id')->get();
+        $n = 1;
+        foreach ($rows as $att) {
+            $attachments[] = $att->toListArray($n);
+            $n++;
+        }
+
         return [
             'id'             => (int) $this->id,
             'content'        => $this->content,
@@ -137,6 +148,7 @@ class Entry extends Model
             'lastEditedAt'   => $lastEditedAt,
             'votes'          => $this->getVoteScoreAttribute(),
             'revisionCount'  => $revisionCount,
+            'attachments'    => $attachments,
         ];
     }
 

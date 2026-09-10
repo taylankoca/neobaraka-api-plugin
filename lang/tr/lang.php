@@ -89,5 +89,11 @@
         'follower' => 'Takip eden',
         'followed' => 'Takip edilen',
         'revisions' => 'Revizyonlar',
+        'attachments' => 'Ekler',
+        'kind' => 'Tür',
+        'kind_image' => 'Resim',
+        'kind_link' => 'Bağlantı',
+        'type_attachment_comment' => 'Ek yorumu',
+        'type_attachment_view' => 'Ek bakışları',
     ],
 ];

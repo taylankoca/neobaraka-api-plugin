@@ -45,6 +45,7 @@ class Notification extends Model
             'follow'        => 'livstag.neobaraka::lang.neobaraka.type_follow',
             'photo_comment' => 'livstag.neobaraka::lang.neobaraka.type_photo_comment',
             'photo_view'    => 'livstag.neobaraka::lang.neobaraka.type_photo_view',
+            'attachment_comment' => 'livstag.neobaraka::lang.neobaraka.type_attachment_comment',
         ];
     }
 

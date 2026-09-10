@@ -1,0 +1,59 @@
+tabs:
+    fields:
+        id:
+            label: 'livstag.neobaraka::lang.neobaraka.id'
+            span: full
+            disabled: 1
+            type: number
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        entry:
+            label: 'livstag.neobaraka::lang.neobaraka.entry'
+            nameFrom: id
+            descriptionFrom: content
+            list: $/livstag/neobaraka/models/entry/columns.yaml
+            span: auto
+            type: recordfinder
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        author:
+            label: 'livstag.neobaraka::lang.neobaraka.author'
+            nameFrom: username
+            descriptionFrom: email
+            list: $/livstag/neobaraka/models/user/columns.yaml
+            span: auto
+            type: recordfinder
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        kind:
+            label: 'livstag.neobaraka::lang.neobaraka.kind'
+            options: Livstag\Neobaraka\Models\EntryAttachment::getKindOptions
+            span: auto
+            type: dropdown
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        filename:
+            label: 'livstag.neobaraka::lang.neobaraka.filename'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        url:
+            label: 'livstag.neobaraka::lang.neobaraka.website'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        caption:
+            label: 'livstag.neobaraka::lang.neobaraka.caption'
+            span: full
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        created_at:
+            label: 'livstag.neobaraka::lang.neobaraka.created_at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        updated_at:
+            label: 'livstag.neobaraka::lang.neobaraka.updated_at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'

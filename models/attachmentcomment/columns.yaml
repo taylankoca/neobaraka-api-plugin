@@ -1,0 +1,23 @@
+columns:
+    id:
+        label: 'livstag.neobaraka::lang.neobaraka.id'
+        type: number
+    attachment:
+        label: 'livstag.neobaraka::lang.neobaraka.attachments'
+        relation: attachment
+        select: id
+    user:
+        label: 'livstag.neobaraka::lang.neobaraka.author'
+        relation: user
+        select: username
+        searchable: true
+    content:
+        label: 'livstag.neobaraka::lang.neobaraka.content'
+        type: text
+        searchable: true
+    created_at:
+        label: 'livstag.neobaraka::lang.neobaraka.created_at'
+        type: datetime
+    updated_at:
+        label: 'livstag.neobaraka::lang.neobaraka.updated_at'
+        type: datetime

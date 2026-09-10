@@ -64,3 +64,21 @@ navigation:
                 icon: icon-bell
                 permissions:
                     - neobaraka
+            entryattachments:
+                label: 'livstag.neobaraka::lang.neobaraka.attachments'
+                url: livstag/neobaraka/entryattachments
+                icon: icon-paperclip
+                permissions:
+                    - neobaraka
+            attachmentcomments:
+                label: 'livstag.neobaraka::lang.neobaraka.type_attachment_comment'
+                url: livstag/neobaraka/attachmentcomments
+                icon: icon-comment
+                permissions:
+                    - neobaraka
+            attachmentviews:
+                label: 'livstag.neobaraka::lang.neobaraka.type_attachment_view'
+                url: livstag/neobaraka/attachmentviews
+                icon: icon-eye
+                permissions:
+                    - neobaraka

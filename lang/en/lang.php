@@ -89,5 +89,11 @@
         'follower' => 'Follower',
         'followed' => 'Followed',
         'revisions' => 'Revisions',
+        'attachments' => 'Attachments',
+        'kind' => 'Kind',
+        'kind_image' => 'Image',
+        'kind_link' => 'Link',
+        'type_attachment_comment' => 'Attachment comment',
+        'type_attachment_view' => 'Attachment views',
     ],
 ];
