@@ -88,5 +88,6 @@
         'reference_id' => 'Referans ID',
         'follower' => 'Takip eden',
         'followed' => 'Takip edilen',
+        'revisions' => 'Revizyonlar',
     ],
 ];

@@ -39,3 +39,5 @@
 1.0.14:
     - 'Added facebook-era favorite and political profile fields'
     - builder_table_update_livstag_neobaraka_users_profile_extras.php
+1.0.15:
+    - 'Entry content history via October system_revisions'

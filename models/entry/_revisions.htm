@@ -1,0 +1,28 @@
+<?php
+$model = isset($formModel) ? $formModel : (isset($model) ? $model : null);
+$history = $model ? $model->revision_history()->orderByDesc('id')->get() : collect();
+?>
+<?php if ($history->isEmpty()): ?>
+    <p class="form-text">Henüz revizyon yok. İçerik kaydedildikçe October <code>system_revisions</code> tablosuna yazılır.</p>
+<?php else: ?>
+    <table class="table data">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Alan</th>
+                <th>Eski</th>
+                <th>Yeni</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($history as $row): ?>
+                <tr>
+                    <td><?= e($row->created_at) ?></td>
+                    <td><?= e($row->field) ?></td>
+                    <td><pre style="white-space:pre-wrap;max-width:28rem;"><?= e($row->old_value) ?></pre></td>
+                    <td><pre style="white-space:pre-wrap;max-width:28rem;"><?= e($row->new_value) ?></pre></td>
+                </tr>
+            <?php endforeach ?>
+        </tbody>
+    </table>
+<?php endif ?>

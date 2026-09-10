@@ -88,5 +88,6 @@
         'reference_id' => 'Reference ID',
         'follower' => 'Follower',
         'followed' => 'Followed',
+        'revisions' => 'Revisions',
     ],
 ];
