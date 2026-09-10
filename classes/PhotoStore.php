@@ -13,19 +13,29 @@ class PhotoStore
         return $dir;
     }
 
-    public static function saveFromDataUrl($dataUrl, $subdir = 'neobaraka-photos')
+    public static function saveFromDataUrl($dataUrl, $subdir = 'neobaraka-photos', $maxBytes = null)
     {
-        if (!preg_match('#^data:(image/(jpeg|png|webp));base64,(.+)$#i', (string) $dataUrl, $m)) {
+        $max = $maxBytes !== null ? $maxBytes : (int) (2.5 * 1024 * 1024);
+        if (!preg_match('#^data:([a-z0-9.+/-]+)(?:;[^,]*)?;base64,(.+)$#i', (string) $dataUrl, $m)) {
             return null;
         }
 
         $mime = strtolower($m[1]);
-        $raw = base64_decode($m[3], true);
-        if ($raw === false || strlen($raw) < 32 || strlen($raw) > 2.5 * 1024 * 1024) {
+        $map = $subdir === 'neobaraka-attachments' ? self::attachmentMimes() : [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png',
+            'image/webp' => 'webp',
+        ];
+        if (!isset($map[$mime])) {
             return null;
         }
 
-        $ext = $m[2] === 'jpeg' ? 'jpg' : strtolower($m[2]);
+        $raw = base64_decode($m[2], true);
+        if ($raw === false || strlen($raw) < 32 || strlen($raw) > $max) {
+            return null;
+        }
+
+        $ext = $map[$mime];
         $filename = bin2hex(random_bytes(12)) . '.' . $ext;
         $path = self::directory($subdir) . DIRECTORY_SEPARATOR . $filename;
         if (file_put_contents($path, $raw) === false) {
@@ -34,6 +44,24 @@ class PhotoStore
         @chmod($path, 0666);
 
         return ['filename' => $filename, 'mime' => $mime];
+    }
+
+    public static function attachmentMimes()
+    {
+        return [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png',
+            'image/webp' => 'webp',
+            'image/gif'  => 'gif',
+            'application/pdf' => 'pdf',
+            'text/plain' => 'txt',
+            'application/zip' => 'zip',
+            'application/x-zip-compressed' => 'zip',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'docx',
+            'application/msword' => 'doc',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' => 'xlsx',
+            'application/vnd.ms-excel' => 'xls',
+        ];
     }
 
     public static function absolutePath(Photo $photo)

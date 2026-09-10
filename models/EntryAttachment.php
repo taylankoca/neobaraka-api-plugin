@@ -26,6 +26,7 @@ class EntryAttachment extends Model
     {
         return [
             'image' => 'livstag.neobaraka::lang.neobaraka.kind_image',
+            'file'  => 'livstag.neobaraka::lang.neobaraka.kind_file',
             'link'  => 'livstag.neobaraka::lang.neobaraka.kind_link',
         ];
     }
@@ -45,6 +46,8 @@ class EntryAttachment extends Model
             'n'            => (int) $n,
             'kind'         => $this->kind,
             'url'          => $this->fileUrl(),
+            'name'         => $this->kind === 'file' ? $this->url : null,
+            'mime'         => $this->mime,
             'caption'      => $this->caption,
             'date'         => $this->created_at,
             'commentCount' => AttachmentComment::where('attachment_id', $this->id)->count(),
@@ -79,7 +82,7 @@ class EntryAttachment extends Model
 
     public function deleteFile()
     {
-        if ($this->kind === 'image' && $this->filename) {
+        if ($this->filename) {
             PhotoStore::deleteAttachmentFile($this->filename);
         }
     }
