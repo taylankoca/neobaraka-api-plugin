@@ -41,3 +41,5 @@
     - builder_table_update_livstag_neobaraka_users_profile_extras.php
 1.0.15:
     - 'Entry content history via October system_revisions'
+1.0.16:
+    - 'Expose first and last entry edit timestamps from system_revisions'

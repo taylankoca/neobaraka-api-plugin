@@ -67,12 +67,63 @@ class Entry extends Model
         return $up - $down;
     }
 
+    public static function attachEditRanges($entries)
+    {
+        $ids = [];
+        foreach ($entries as $entry) {
+            $ids[] = (int) $entry->id;
+        }
+        $ids = array_values(array_unique(array_filter($ids)));
+        if (!$ids) {
+            return;
+        }
+
+        $type = (new static)->getMorphClass();
+        $rows = \System\Models\Revision::query()
+            ->where('revisionable_type', $type)
+            ->whereIn('revisionable_id', $ids)
+            ->groupBy('revisionable_id')
+            ->selectRaw('revisionable_id, MIN(created_at) as first_edited_at, MAX(created_at) as last_edited_at')
+            ->get()
+            ->keyBy('revisionable_id');
+
+        foreach ($entries as $entry) {
+            $row = isset($rows[$entry->id]) ? $rows[$entry->id] : null;
+            $entry->setAttribute('first_edited_at', $row ? $row->first_edited_at : null);
+            $entry->setAttribute('last_edited_at', $row ? $row->last_edited_at : null);
+        }
+    }
+
+    protected function editRangePair()
+    {
+        if (array_key_exists('first_edited_at', $this->attributes) || array_key_exists('last_edited_at', $this->attributes)) {
+            return [
+                $this->attributes['first_edited_at'] ?? null,
+                $this->attributes['last_edited_at'] ?? null,
+            ];
+        }
+
+        $row = $this->revision_history()
+            ->selectRaw('MIN(created_at) as first_edited_at, MAX(created_at) as last_edited_at')
+            ->first();
+
+        return [
+            $row ? $row->first_edited_at : null,
+            $row ? $row->last_edited_at : null,
+        ];
+    }
+
     public function toPublicArray()
     {
         $author = $this->author;
         $revisionCount = array_key_exists('revision_history_count', $this->attributes)
             ? (int) $this->attributes['revision_history_count']
             : $this->revision_history()->count();
+
+        list($firstEditedAt, $lastEditedAt) = $this->editRangePair();
+        if (!$lastEditedAt && $revisionCount > 0) {
+            $lastEditedAt = $this->updated_at;
+        }
 
         return [
             'id'             => (int) $this->id,
@@ -82,6 +133,8 @@ class Entry extends Model
             'authorGradYear' => $author ? $author->grad_year : null,
             'date'           => $this->created_at,
             'updatedAt'      => $this->updated_at,
+            'firstEditedAt'  => $firstEditedAt,
+            'lastEditedAt'   => $lastEditedAt,
             'votes'          => $this->getVoteScoreAttribute(),
             'revisionCount'  => $revisionCount,
         ];
