@@ -1,6 +1,7 @@
 <?php namespace Livstag\Neobaraka\Models;
 
 use Model;
+use Livstag\Neobaraka\Classes\EntryText;
 use Livstag\Neobaraka\Models\Title;
 use Livstag\Neobaraka\Models\User;
 
@@ -29,6 +30,11 @@ class Entry extends Model
      */
     public $rules = [
     ];
+
+    public function setContentAttribute($value)
+    {
+        $this->attributes['content'] = EntryText::lower((string) $value);
+    }
 
     /**
      * @var array Model relationships

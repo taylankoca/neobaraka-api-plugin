@@ -57,3 +57,6 @@
 1.0.20:
     - 'Keep 5651 traffic logs for one year'
     - builder_table_create_livstag_neobaraka_traffic_logs.php
+1.0.21:
+    - 'Store entry text in Turkish lowercase'
+    - lower_entry_text.php
