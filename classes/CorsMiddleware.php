@@ -28,9 +28,13 @@ class CorsMiddleware
 
         $path = (string) $request->getPathInfo();
         if (strpos($path, '/api/') === 0) {
-            $ip = RateLimit::clientIp();
-            if (RateLimit::tooMany('ip:' . $ip, 180, 60)) {
-                $retry = RateLimit::retryAfter('ip:' . $ip, 60);
+            $ip = RateLimit::actorIp();
+            $retry = RateLimit::banRemaining($ip);
+            if ($retry > 0 || RateLimit::tooMany('ip:' . $ip, 180, 60)) {
+                if ($retry <= 0) {
+                    RateLimit::strike($ip);
+                    $retry = RateLimit::retryAfter('ip:' . $ip, 60);
+                }
                 $headers['Retry-After'] = (string) $retry;
                 return response()->json(
                     ['error' => 'Çok fazla istek. Biraz bekle.', 'code' => 'rate_limited', 'retryAfter' => $retry],

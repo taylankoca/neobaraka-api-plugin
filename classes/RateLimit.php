@@ -11,6 +11,82 @@ class RateLimit
     }
 
     /**
+     * Hız sınırı ve yasak için kimlik. Uç sırrı yoksa istemcinin yazdığı
+     * yönlendirme başlığına güvenilmez; TCP adresi kullanılır.
+     * Bilinen site çıkışındaysa Cloudflare başlığındaki ziyaretçi alınır.
+     */
+    public static function actorIp()
+    {
+        $trusted = self::trustedClientIp();
+        if ($trusted !== '') {
+            return $trusted;
+        }
+
+        $remote = trim((string) Request::server('REMOTE_ADDR', ''));
+        if ($remote !== '' && self::isEdgePeer($remote)) {
+            $cf = trim((string) Request::header('CF-Connecting-IP', ''));
+            if ($cf !== '' && filter_var($cf, FILTER_VALIDATE_IP)) {
+                return $cf;
+            }
+        }
+
+        if ($remote !== '' && filter_var($remote, FILTER_VALIDATE_IP)) {
+            return $remote;
+        }
+
+        return '0.0.0.0';
+    }
+
+    public static function banned($ip)
+    {
+        return self::banRemaining($ip) > 0;
+    }
+
+    public static function banRemaining($ip)
+    {
+        $until = (int) Cache::get('nb_ban_' . md5((string) $ip));
+        $left = $until - time();
+        return $left > 0 ? $left : 0;
+    }
+
+    public static function ban($ip, $seconds)
+    {
+        $seconds = max(60, (int) $seconds);
+        Cache::put('nb_ban_' . md5((string) $ip), time() + $seconds, $seconds);
+    }
+
+    /**
+     * On dakikada üç kez sınıra çarpınca otuz dakika kapatır.
+     */
+    public static function strike($ip)
+    {
+        $key = 'nb_strike_' . md5((string) $ip);
+        $now = time();
+        $row = Cache::get($key);
+        if (!is_array($row) || ($now - (int) $row['start']) >= 600) {
+            Cache::put($key, ['start' => $now, 'n' => 1], 600);
+            return;
+        }
+        $n = (int) $row['n'] + 1;
+        $ttl = max(1, 600 - ($now - (int) $row['start']));
+        Cache::put($key, ['start' => $row['start'], 'n' => $n], $ttl);
+        if ($n >= 3) {
+            self::ban($ip, 1800);
+        }
+    }
+
+    protected static function isEdgePeer($ip)
+    {
+        $list = (string) env('NEOBARAKA_EDGE_IPS', '');
+        foreach (preg_split('/[\s,]+/', $list, -1, PREG_SPLIT_NO_EMPTY) as $item) {
+            if (hash_equals($item, $ip)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Kaynak adres. Uç sunucu sırrı doğrulanırsa ziyaretçinin adresi alınır;
      * o zaman TCP portu bize ulaşmadığı için port boş kalır.
      */
