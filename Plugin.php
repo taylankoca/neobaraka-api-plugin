@@ -6,8 +6,9 @@ class Plugin extends PluginBase
 {
     public function boot()
     {
-        $this->app->make(\Illuminate\Contracts\Http\Kernel::class)
-            ->pushMiddleware(\Livstag\Neobaraka\Classes\CorsMiddleware::class);
+        $kernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
+        $kernel->pushMiddleware(\Livstag\Neobaraka\Classes\CorsMiddleware::class);
+        $kernel->pushMiddleware(\Livstag\Neobaraka\Classes\TrafficMiddleware::class);
     }
 
     public function registerComponents()

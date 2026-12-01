@@ -82,3 +82,9 @@ navigation:
                 icon: icon-eye
                 permissions:
                     - neobaraka
+            trafficlogs:
+                label: 'livstag.neobaraka::lang.neobaraka.traffic_logs'
+                url: livstag/neobaraka/trafficlogs
+                icon: icon-list-alt
+                permissions:
+                    - neobaraka

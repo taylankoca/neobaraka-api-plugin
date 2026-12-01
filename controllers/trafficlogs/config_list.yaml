@@ -1,0 +1,13 @@
+list: $/livstag/neobaraka/models/trafficlog/columns.yaml
+modelClass: Livstag\Neobaraka\Models\TrafficLog
+title: Trafik kayıtları
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: false
+recordsPerPage: 40
+defaultSort:
+    column: started_at
+    direction: desc
+toolbar:
+    search:
+        prompt: 'backend::lang.list.search_prompt'

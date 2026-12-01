@@ -51,3 +51,9 @@
 1.0.18:
     - 'METU name-based email, verification tokens, and rate limits'
     - builder_table_add_email_verification.php
+1.0.19:
+    - 'Store user agreement acceptance on signup'
+    - builder_table_add_terms_acceptance.php
+1.0.20:
+    - 'Keep 5651 traffic logs for one year'
+    - builder_table_create_livstag_neobaraka_traffic_logs.php

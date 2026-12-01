@@ -13,7 +13,7 @@ class User extends Model
 
     use \October\Rain\Database\Traits\Purgeable;
 
-    protected $dates = ['deleted_at', 'email_verified_at'];
+    protected $dates = ['deleted_at', 'email_verified_at', 'terms_accepted_at'];
     protected $purgeable = ['password_confirmation'];
 
 

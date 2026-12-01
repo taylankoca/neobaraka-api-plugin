@@ -1,0 +1,41 @@
+columns:
+    id:
+        label: 'livstag.neobaraka::lang.neobaraka.id'
+        type: number
+        invisible: true
+    started_at:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_started'
+        type: datetime
+        searchable: true
+    finished_at:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_finished'
+        type: datetime
+    source_ip:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_source_ip'
+        searchable: true
+    source_port:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_source_port'
+    dest_ip:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_dest_ip'
+    dest_port:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_dest_port'
+    method:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_method'
+    path:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_path'
+        searchable: true
+    service:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_service'
+    status_code:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_status'
+    user:
+        label: 'livstag.neobaraka::lang.neobaraka.author'
+        relation: user
+        select: username
+        searchable: true
+    bytes_in:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_bytes_in'
+        invisible: true
+    bytes_out:
+        label: 'livstag.neobaraka::lang.neobaraka.traffic_bytes_out'
+        invisible: true

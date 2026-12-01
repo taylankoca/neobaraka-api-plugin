@@ -22,6 +22,17 @@ tabs:
             span: auto
             type: datepicker
             tab: 'livstag.neobaraka::lang.neobaraka.security'
+        terms_accepted_at:
+            label: 'livstag.neobaraka::lang.neobaraka.terms_accepted_at'
+            mode: datetime
+            span: auto
+            type: datepicker
+            tab: 'livstag.neobaraka::lang.neobaraka.security'
+        terms_version:
+            label: 'livstag.neobaraka::lang.neobaraka.terms_version'
+            span: auto
+            type: text
+            tab: 'livstag.neobaraka::lang.neobaraka.security'
         full_name:
             label: 'livstag.neobaraka::lang.neobaraka.full_name'
             span: auto

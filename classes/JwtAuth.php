@@ -114,6 +114,24 @@ class JwtAuth
         Cache::put('neobaraka_jwt_blacklist_' . $payload['jti'], true, $ttl);
     }
 
+    public static function optionalUserId()
+    {
+        try {
+            $token = self::extractBearerToken();
+            if (!$token) {
+                return null;
+            }
+            $payload = self::decode($token);
+            if (!$payload) {
+                return null;
+            }
+            $id = (int) $payload['sub'];
+            return $id > 0 ? $id : null;
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
     public static function extractBearerToken()
     {
         $header = (string) Request::header('Authorization', '');
