@@ -120,6 +120,21 @@ class Entry extends Model
         ];
     }
 
+    public static function isoUtc($value)
+    {
+        if (!$value) {
+            return null;
+        }
+        if ($value instanceof \DateTimeInterface) {
+            return gmdate('Y-m-d\TH:i:s\Z', $value->getTimestamp());
+        }
+        $ts = strtotime((string) $value);
+        if ($ts === false) {
+            return null;
+        }
+        return gmdate('Y-m-d\TH:i:s\Z', $ts);
+    }
+
     public function toPublicArray()
     {
         $author = $this->author;
@@ -150,8 +165,8 @@ class Entry extends Model
             'authorGradYear' => $author ? $author->grad_year : null,
             'date'           => $this->created_at,
             'updatedAt'      => $this->updated_at,
-            'firstEditedAt'  => $firstEditedAt,
-            'lastEditedAt'   => $lastEditedAt,
+            'firstEditedAt'  => self::isoUtc($firstEditedAt),
+            'lastEditedAt'   => self::isoUtc($lastEditedAt),
             'votes'          => $this->getVoteScoreAttribute(),
             'revisionCount'  => $revisionCount,
             'attachments'    => $attachments,
