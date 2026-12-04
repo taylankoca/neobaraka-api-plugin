@@ -1,5 +1,12 @@
 <div class="padded-container">
     <p>standda alınan adresleri yapıştır. her satıra bir adres yeter; virgül de olur. sıraya girenlere 20–30 dakika arayla bir tanıtım mektubu gider. aynı adres ikinci kez yazılırsa atlanır.</p>
+
+    <h4 style="margin-top:1.25rem">giden mektup</h4>
+    <p>konu: <?= e($mailSubject) ?></p>
+    <div style="max-width:640px;background:#fff;border:1px solid #d9d9d9;padding:16px 18px">
+        <?= $mailBody ?>
+        <p style="margin-top:1.5rem;color:#666">NEOBARAKA 2026</p>
+    </div>
     <p>
         sırada <?= (int) $waiting ?> adres var.
         <?php if ($nextAt): ?>
