@@ -22,7 +22,24 @@ class Intromails extends Controller
     public function index()
     {
         $this->pageTitle = 'tanıtım';
-        $this->vars['rows'] = IntroMail::orderBy('id', 'desc')->limit(100)->get();
+        $perPage = 50;
+        $total = (int) IntroMail::count();
+        $pages = max(1, (int) ceil($total / $perPage));
+        $page = (int) input('page', 1);
+        if ($page < 1) {
+            $page = 1;
+        }
+        if ($page > $pages) {
+            $page = $pages;
+        }
+        $this->vars['rows'] = IntroMail::orderBy('id', 'desc')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+        $this->vars['page'] = $page;
+        $this->vars['pages'] = $pages;
+        $this->vars['total'] = $total;
+        $this->vars['pageUrl'] = \Backend::url('livstag/neobaraka/intromails');
         $this->vars['waiting'] = IntroMail::where('status', 'queued')->count();
         $next = IntroMail::where('status', 'queued')->orderBy('send_at')->first();
         $this->vars['nextAt'] = $next ? $next->istanbul($next->send_at) : '';
