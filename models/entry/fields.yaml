@@ -22,6 +22,12 @@ tabs:
             span: auto
             type: recordfinder
             tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
+        is_anonymous:
+            label: gizli
+            type: switch
+            span: auto
+            comment: diğer yazarlar nick'i görmez. kayıt burada durur.
+            tab: 'livstag.neobaraka::lang.neobaraka.basic_information'
         content:
             label: 'livstag.neobaraka::lang.neobaraka.content'
             span: full

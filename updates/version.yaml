@@ -66,3 +66,6 @@
 1.0.23:
     - 'Keep a readable log of what each user does on the site'
     - activity_logs.php
+1.0.24:
+    - 'Remember when an entry was posted without a public name'
+    - entry_anonymous.php

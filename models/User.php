@@ -43,7 +43,9 @@ class User extends Model
 
     public function getEntryCountAttribute()
     {
-        return Entry::where('author_id', $this->id)->count();
+        return Entry::where('author_id', $this->id)->where(function ($query) {
+            $query->where('is_anonymous', 0)->orWhereNull('is_anonymous');
+        })->count();
     }
 
     public function getFollowerCountAttribute()

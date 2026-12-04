@@ -12,6 +12,9 @@ columns:
         relation: author
         select: username
         searchable: true
+    is_anonymous:
+        label: gizli
+        type: switch
     content:
         label: 'livstag.neobaraka::lang.neobaraka.content'
         type: text

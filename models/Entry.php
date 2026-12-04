@@ -2,6 +2,7 @@
 
 use Model;
 use Livstag\Neobaraka\Classes\EntryText;
+use Livstag\Neobaraka\Classes\JwtAuth;
 use Livstag\Neobaraka\Models\Title;
 use Livstag\Neobaraka\Models\User;
 
@@ -135,9 +136,16 @@ class Entry extends Model
         return gmdate('Y-m-d\TH:i:s\Z', $ts);
     }
 
+    public function isAnonymous()
+    {
+        return (int) $this->is_anonymous === 1;
+    }
+
     public function toPublicArray()
     {
         $author = $this->author;
+        $hidden = $this->isAnonymous();
+        $viewerId = JwtAuth::optionalUserId();
         $revisionCount = array_key_exists('revision_history_count', $this->attributes)
             ? (int) $this->attributes['revision_history_count']
             : $this->revision_history()->count();
@@ -160,9 +168,11 @@ class Entry extends Model
         return [
             'id'             => (int) $this->id,
             'content'        => $this->content,
-            'author'         => $author ? $author->username : null,
-            'authorDept'     => $author ? $author->dept : null,
-            'authorGradYear' => $author ? $author->grad_year : null,
+            'author'         => (!$hidden && $author) ? $author->username : null,
+            'authorDept'     => (!$hidden && $author) ? $author->dept : null,
+            'authorGradYear' => (!$hidden && $author) ? $author->grad_year : null,
+            'anonymous'      => $hidden,
+            'mine'           => $viewerId && (int) $this->author_id === (int) $viewerId,
             'date'           => $this->created_at,
             'updatedAt'      => $this->updated_at,
             'firstEditedAt'  => self::isoUtc($firstEditedAt),
