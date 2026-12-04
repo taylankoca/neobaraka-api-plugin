@@ -88,3 +88,9 @@ navigation:
                 icon: icon-list-alt
                 permissions:
                     - neobaraka
+            intromails:
+                label: tanıtım
+                url: livstag/neobaraka/intromails
+                icon: icon-envelope-o
+                permissions:
+                    - neobaraka

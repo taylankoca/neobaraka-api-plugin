@@ -49,6 +49,17 @@ class AppMail
         return $out;
     }
 
+    public static function sendIntro($email)
+    {
+        $url = self::frontendUrl();
+        Mail::send('livstag.neobaraka::mail.intro', [
+            'url' => $url,
+        ], function ($message) use ($email) {
+            $message->to($email);
+            $message->subject('neobaraka');
+        });
+    }
+
     public static function sendIssuedPassword(User $user, $password)
     {
         Mail::send('livstag.neobaraka::mail.password', [

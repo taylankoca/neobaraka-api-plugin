@@ -1,0 +1,48 @@
+<div class="padded-container">
+    <p>standda alınan adresleri yapıştır. her satıra bir adres yeter; virgül de olur. sıraya girenlere 20–30 dakika arayla bir tanıtım mektubu gider. aynı adres ikinci kez yazılırsa atlanır.</p>
+    <p>
+        sırada <?= (int) $waiting ?> adres var.
+        <?php if ($nextAt): ?>
+            sıradaki <?= e($nextAt) ?> (türkiye saati).
+        <?php endif ?>
+    </p>
+
+    <?= Form::open() ?>
+        <div class="form-group">
+            <textarea name="emails" rows="14" class="form-control" style="width:100%;font-family:Consolas,monospace" placeholder="ad.soyad@metu.edu.tr"></textarea>
+        </div>
+        <button
+            type="button"
+            class="btn btn-primary"
+            data-request="onQueue"
+            data-load-indicator="alınıyor...">
+            sıraya al
+        </button>
+    <?= Form::close() ?>
+
+    <table class="table data" style="margin-top:1.5rem">
+        <thead>
+            <tr>
+                <th>adres</th>
+                <th>durum</th>
+                <th>gönderim</th>
+                <th>gitti</th>
+                <th>not</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (!$rows->count()): ?>
+                <tr><td colspan="5">henüz adres yok.</td></tr>
+            <?php endif ?>
+            <?php foreach ($rows as $row): ?>
+                <tr>
+                    <td><?= e($row->email) ?></td>
+                    <td><?= e($row->status === 'sent' ? 'gitti' : ($row->status === 'failed' ? 'olmadı' : 'sırada')) ?></td>
+                    <td><?= e($row->istanbul($row->send_at)) ?></td>
+                    <td><?= e($row->istanbul($row->sent_at)) ?></td>
+                    <td><?= e($row->error) ?></td>
+                </tr>
+            <?php endforeach ?>
+        </tbody>
+    </table>
+</div>

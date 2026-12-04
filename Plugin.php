@@ -19,11 +19,19 @@ class Plugin extends PluginBase
     {
     }
 
+    public function registerSchedule($schedule)
+    {
+        $schedule->call(function () {
+            \Livstag\Neobaraka\Models\IntroMail::sendDue();
+        })->everyMinute();
+    }
+
     public function registerMailTemplates()
     {
         return [
             'livstag.neobaraka::mail.verify' => 'Kayıt e-posta doğrulama',
             'livstag.neobaraka::mail.reset'  => 'Şifre sıfırlama',
+            'livstag.neobaraka::mail.intro'  => 'Stand tanıtım mektubu',
         ];
     }
 }

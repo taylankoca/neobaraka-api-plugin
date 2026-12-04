@@ -69,3 +69,6 @@
 1.0.24:
     - 'Remember when an entry was posted without a public name'
     - entry_anonymous.php
+1.0.25:
+    - 'Queue introduction mail for addresses collected at the stand'
+    - intro_mails.php
