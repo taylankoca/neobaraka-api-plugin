@@ -70,10 +70,6 @@ class JwtAuth
             if (RateLimit::tooMany('write:' . $uid, 40, 3600)) {
                 return self::failure('Çok sık yazıyorsun. Biraz sonra dene.', 'rate_limited', 429);
             }
-            $created = strtotime((string) $user->created_at);
-            if ($created && (time() - $created) < 86400 && RateLimit::tooMany('newwrite:' . $uid, 8, 86400)) {
-                return self::failure('Yeni hesaplar ilk gün sınırlı. Yarın devam et.', 'rate_limited', 429);
-            }
         }
 
         return [
