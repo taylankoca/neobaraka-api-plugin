@@ -14,6 +14,12 @@ class AppMail
         return rtrim((string) $url, '/');
     }
 
+    public static function introUrl()
+    {
+        $url = self::frontendUrl();
+        return preg_replace('#^(https?://)(?!www\.)#', '$1www.', $url, 1);
+    }
+
     public static function sendVerify(User $user, $rawToken)
     {
         $url = self::frontendUrl() . '/dogrula/' . rawurlencode($rawToken);
@@ -51,7 +57,7 @@ class AppMail
 
     public static function sendIntro($email)
     {
-        $url = self::frontendUrl();
+        $url = self::introUrl();
         Mail::send('livstag.neobaraka::mail.intro', [
             'url' => $url,
         ], function ($message) use ($email) {

@@ -35,7 +35,7 @@ class Intromails extends Controller
     protected static function mailPreview()
     {
         $template = MailTemplate::findOrMakeTemplate('livstag.neobaraka::mail.intro');
-        $url = AppMail::frontendUrl();
+        $url = AppMail::introUrl();
         $subject = $template ? (string) $template->subject : 'neobaraka';
         $body = $template ? (string) $template->content_html : '';
         try {
