@@ -75,3 +75,6 @@
 1.0.26:
     - 'Name the stand introduction letter in the mail template list'
     - intro_mail_description.php
+1.0.27:
+    - 'Keep #zurna channel lines beside private messages'
+    - channel_lines.php
