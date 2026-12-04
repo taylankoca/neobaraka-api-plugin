@@ -60,3 +60,6 @@
 1.0.21:
     - 'Store entry text in Turkish lowercase'
     - lower_entry_text.php
+1.0.22:
+    - 'Sign outgoing mail as NEOBARAKA 2026'
+    - mail_footer.php
