@@ -56,6 +56,13 @@ class User extends Model
         return Follower::where('follower_id', $this->id)->count();
     }
 
+    public function beforeCreate()
+    {
+        if (!isset($this->attributes['password']) || $this->attributes['password'] === '') {
+            $this->password = \Livstag\Neobaraka\Classes\AppMail::makePassword();
+        }
+    }
+
     public function hasVerifiedEmail()
     {
         return !empty($this->email_verified_at);

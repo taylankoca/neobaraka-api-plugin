@@ -37,4 +37,27 @@ class AppMail
             $message->subject('neobaraka — şifre sıfırlama');
         });
     }
+
+    public static function makePassword($length = 10)
+    {
+        $alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $max = strlen($alphabet) - 1;
+        $out = '';
+        for ($i = 0; $i < $length; $i++) {
+            $out .= $alphabet[random_int(0, $max)];
+        }
+        return $out;
+    }
+
+    public static function sendIssuedPassword(User $user, $password)
+    {
+        Mail::send('livstag.neobaraka::mail.password', [
+            'username' => $user->username,
+            'password' => $password,
+            'loginUrl' => self::frontendUrl() . '/giris',
+        ], function ($message) use ($user) {
+            $message->to($user->email, $user->username);
+            $message->subject('neobaraka — giriş şifren');
+        });
+    }
 }
