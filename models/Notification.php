@@ -51,7 +51,7 @@ class Notification extends Model
 
     public function toPublicArray()
     {
-        return [
+        $data = [
             'id'      => (int) $this->id,
             'type'    => $this->type,
             'user'    => $this->actor ? $this->actor->username : null,
@@ -59,5 +59,9 @@ class Notification extends Model
             'date'    => $this->created_at,
             'isRead'  => (bool) $this->is_read,
         ];
+        if (in_array($this->type, ['vote', 'fav'], true) && (int) $this->reference_id > 0) {
+            $data['entryId'] = (int) $this->reference_id;
+        }
+        return $data;
     }
 }
