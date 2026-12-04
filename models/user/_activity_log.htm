@@ -1,0 +1,53 @@
+<?php
+$userId = 0;
+if (isset($model) && $model) {
+    $userId = (int) $model->id;
+} elseif (isset($formModel) && $formModel) {
+    $userId = (int) $formModel->id;
+}
+
+if ($userId < 1) {
+    echo '<p class="help-block">Kayıt kaydedildikten sonra log burada görünür.</p>';
+    return;
+}
+
+try {
+    $rows = \Livstag\Neobaraka\Classes\ActivityLog::forUser($userId, 200);
+} catch (\Throwable $e) {
+    echo '<p class="flash-message static error">Log okunamadı.</p>';
+    return;
+}
+
+$zone = new DateTimeZone('Europe/Istanbul');
+$utc = new DateTimeZone('UTC');
+?>
+<p class="help-block">Son 200 hareket. Saat Türkiye saati. Şifre ve mesaj metni yazılmaz.</p>
+<?php if (!$rows): ?>
+    <p>Henüz kayıt yok. Bundan sonraki giriş, entry ve mesaj hareketleri burada birikir.</p>
+<?php else: ?>
+    <table class="table data">
+        <thead>
+            <tr>
+                <th style="width: 11rem">tarih</th>
+                <th>ne yaptı</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($rows as $row): ?>
+                <?php
+                $stamp = (string) $row->created_at;
+                try {
+                    $when = new DateTime($stamp, $utc);
+                    $when->setTimezone($zone);
+                    $stamp = $when->format('d.m.Y H:i:s');
+                } catch (\Throwable $e) {
+                }
+                ?>
+                <tr>
+                    <td><?= e($stamp) ?></td>
+                    <td><?= e($row->summary) ?></td>
+                </tr>
+            <?php endforeach ?>
+        </tbody>
+    </table>
+<?php endif ?>

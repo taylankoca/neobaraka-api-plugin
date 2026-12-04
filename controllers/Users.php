@@ -46,6 +46,7 @@ class Users extends Controller
         $user->password = $password;
         $user->email_verified_at = date('Y-m-d H:i:s');
         $user->save();
+        \Livstag\Neobaraka\Classes\ActivityLog::note((int) $user->id, 'yeni şifre atandı ve e-posta ile gönderildi');
 
         \Flash::success('Şifre ' . $email . ' adresine gönderildi.');
     }

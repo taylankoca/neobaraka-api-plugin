@@ -165,3 +165,12 @@ tabs:
             disabled: 1
             type: datepicker
             tab: 'livstag.neobaraka::lang.neobaraka.meta'
+        activity_log:
+            label: ''
+            span: full
+            type: partial
+            path: $/livstag/neobaraka/models/user/_activity_log.htm
+            tab: log
+            context:
+                - update
+                - preview
