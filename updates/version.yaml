@@ -72,3 +72,6 @@
 1.0.25:
     - 'Queue introduction mail for addresses collected at the stand'
     - intro_mails.php
+1.0.26:
+    - 'Name the stand introduction letter in the mail template list'
+    - intro_mail_description.php

@@ -56,7 +56,6 @@ class AppMail
             'url' => $url,
         ], function ($message) use ($email) {
             $message->to($email);
-            $message->subject('neobaraka');
         });
     }
 

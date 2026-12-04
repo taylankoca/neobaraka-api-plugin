@@ -5,6 +5,7 @@ use BackendMenu;
 use Flash;
 use Livstag\Neobaraka\Classes\AppMail;
 use Livstag\Neobaraka\Models\IntroMail;
+use System\Models\MailTemplate;
 
 class Intromails extends Controller
 {
@@ -28,21 +29,26 @@ class Intromails extends Controller
         $preview = self::mailPreview();
         $this->vars['mailSubject'] = $preview['subject'];
         $this->vars['mailBody'] = $preview['body'];
+        $this->vars['mailEditUrl'] = $preview['editUrl'];
     }
 
     protected static function mailPreview()
     {
-        $raw = (string) file_get_contents(dirname(__DIR__) . '/views/mail/intro.htm');
-        $parts = explode('==', $raw, 2);
-        $subject = 'neobaraka';
-        if (preg_match('/subject\s*=\s*"([^"]*)"/', $parts[0], $match)) {
-            $subject = $match[1];
-        }
+        $template = MailTemplate::findOrMakeTemplate('livstag.neobaraka::mail.intro');
         $url = AppMail::frontendUrl();
-        $body = isset($parts[1]) ? trim($parts[1]) : '';
-        $body = str_replace(['{{ url }}', '{{url}}'], [$url, $url], $body);
+        $subject = $template ? (string) $template->subject : 'neobaraka';
+        $body = $template ? (string) $template->content_html : '';
+        try {
+            $body = \Twig::parse($body, ['url' => $url]);
+        } catch (\Throwable $e) {
+            $body = str_replace(['{{ url }}', '{{url}}'], [$url, $url], $body);
+        }
 
-        return ['subject' => $subject, 'body' => $body];
+        return [
+            'subject' => $subject,
+            'body' => $body,
+            'editUrl' => $template ? \Backend::url('system/mailtemplates/update/' . $template->id) : '',
+        ];
     }
 
     public function onQueue()
