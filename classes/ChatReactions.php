@@ -13,15 +13,13 @@ class ChatReactions
 
     public static function empty_state()
     {
-        return ['counts' => new \stdClass(), 'mine' => null];
+        return ['counts' => new \stdClass(), 'users' => new \stdClass(), 'mine' => null];
     }
 
     public static function forRange($kind, $since, $userId)
     {
-        $rows = DB::table(self::TABLE)
-            ->select('target_id', 'reaction', 'user_id')
-            ->where('kind', $kind)
-            ->where('target_id', '>=', max(1, (int) $since))
+        $rows = self::query($kind)
+            ->where('r.target_id', '>=', max(1, (int) $since))
             ->get();
 
         return self::fold($rows, $userId);
@@ -34,10 +32,8 @@ class ChatReactions
             return [];
         }
 
-        $rows = DB::table(self::TABLE)
-            ->select('target_id', 'reaction', 'user_id')
-            ->where('kind', $kind)
-            ->whereIn('target_id', $ids)
+        $rows = self::query($kind)
+            ->whereIn('r.target_id', $ids)
             ->get();
 
         return self::fold($rows, $userId);
@@ -49,16 +45,33 @@ class ChatReactions
         return isset($map[(int) $id]) ? $map[(int) $id] : self::empty_state();
     }
 
+    protected static function query($kind)
+    {
+        return DB::table(self::TABLE . ' as r')
+            ->leftJoin('livstag_neobaraka_users as u', 'u.id', '=', 'r.user_id')
+            ->select('r.target_id', 'r.reaction', 'r.user_id', 'u.username')
+            ->where('r.kind', $kind)
+            ->orderBy('r.id');
+    }
+
     protected static function fold($rows, $userId)
     {
         $out = [];
         foreach ($rows as $row) {
             $id = (int) $row->target_id;
             if (!isset($out[$id])) {
-                $out[$id] = ['counts' => [], 'mine' => null];
+                $out[$id] = ['counts' => [], 'users' => [], 'mine' => null];
             }
             $key = (string) $row->reaction;
             $out[$id]['counts'][$key] = (isset($out[$id]['counts'][$key]) ? $out[$id]['counts'][$key] : 0) + 1;
+            if ($row->username !== null) {
+                if (!isset($out[$id]['users'][$key])) {
+                    $out[$id]['users'][$key] = [];
+                }
+                if (count($out[$id]['users'][$key]) < 40) {
+                    $out[$id]['users'][$key][] = (string) $row->username;
+                }
+            }
             if ((int) $row->user_id === (int) $userId) {
                 $out[$id]['mine'] = $key;
             }
