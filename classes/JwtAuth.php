@@ -67,8 +67,12 @@ class JwtAuth
                 return self::failure('E-posta adresini doğrulaman gerekiyor.', 'email_unverified', 403);
             }
             $uid = (int) $user->id;
-            if (RateLimit::tooMany('write:' . $uid, 40, 3600)) {
+            $reaction = ('/' . ltrim((string) Request::path(), '/')) === '/api/v1/chat/react';
+            if (!$reaction && RateLimit::tooMany('write:' . $uid, 40, 3600)) {
                 return self::failure('Çok sık yazıyorsun. Biraz sonra dene.', 'rate_limited', 429);
+            }
+            if ($reaction && RateLimit::tooMany('react:' . $uid, 600, 3600)) {
+                return self::failure('Çok sık tepki veriyorsun. Biraz sonra dene.', 'rate_limited', 429);
             }
         }
 

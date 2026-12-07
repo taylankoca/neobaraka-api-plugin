@@ -78,3 +78,6 @@
 1.0.27:
     - 'Keep #zurna channel lines beside private messages'
     - channel_lines.php
+1.0.28:
+    - 'Chat replies under a root message and one reaction per person'
+    - chat_threads.php

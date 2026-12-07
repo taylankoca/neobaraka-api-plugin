@@ -44,6 +44,7 @@ class Message extends Model
             'content' => $this->content,
             'date'    => $this->created_at,
             'isRead'  => (bool) $this->is_read,
+            'parentId' => $this->parent_id ? (int) $this->parent_id : null,
         ];
     }
 }
