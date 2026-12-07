@@ -81,3 +81,6 @@
 1.0.28:
     - 'Chat replies under a root message and one reaction per person'
     - chat_threads.php
+1.0.29:
+    - 'NeoBook pages, profile comments and chosen profile pictures'
+    - neobook.php

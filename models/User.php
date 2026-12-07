@@ -147,6 +147,7 @@ class User extends Model
         return [
             'id'                  => (int) $this->id,
             'username'            => \Livstag\Neobaraka\Classes\ApiResponse::decodeLabel($this->username),
+            'avatar'              => \Livstag\Neobaraka\Classes\Avatars::urlFor($this->id),
             'fullName'            => $this->full_name,
             'dept'                => $this->dept,
             'gradYear'            => $this->grad_year,

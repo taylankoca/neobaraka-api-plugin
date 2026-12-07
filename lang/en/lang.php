@@ -98,6 +98,7 @@
         'kind_file' => 'File',
         'kind_link' => 'Link',
         'type_attachment_comment' => 'Attachment comment',
+        'type_neobook' => 'NeoBook comment',
         'type_attachment_view' => 'Attachment views',
         'traffic_logs' => 'Traffic logs',
         'traffic_started' => 'Started',

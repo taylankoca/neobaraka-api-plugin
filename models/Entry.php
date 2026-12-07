@@ -141,19 +141,12 @@ class Entry extends Model
         return (int) $this->is_anonymous === 1;
     }
 
-    protected static $avatarMemo = [];
-
     /**
-     * Profile picture = the author's most recent album photo (null when none).
+     * Profile picture = the album photo the author picked (null when none).
      */
     public static function avatarUrlFor($userId)
     {
-        $userId = (int) $userId;
-        if (!array_key_exists($userId, self::$avatarMemo)) {
-            $photoId = Photo::where('user_id', $userId)->orderByDesc('id')->value('id');
-            self::$avatarMemo[$userId] = $photoId ? '/api/v1/photos/' . (int) $photoId . '/file' : null;
-        }
-        return self::$avatarMemo[$userId];
+        return \Livstag\Neobaraka\Classes\Avatars::urlFor($userId);
     }
 
     public function toPublicArray()
