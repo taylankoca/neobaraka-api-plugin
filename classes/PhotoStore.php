@@ -74,6 +74,69 @@ class PhotoStore
         return self::directory('neobaraka-attachments') . DIRECTORY_SEPARATOR . $filename;
     }
 
+    /**
+     * Square, center-cropped JPEG thumbnail for avatars and attachment chips.
+     * Cached on disk; returns the cached file path or null when it cannot be made.
+     */
+    public static function thumbnail($srcPath, $cacheKey, $width)
+    {
+        $steps = [48, 96, 192, 384];
+        $size = 96;
+        foreach ($steps as $step) {
+            if ((int) $width <= $step) {
+                $size = $step;
+                break;
+            }
+            $size = $step;
+        }
+
+        $dir = storage_path('app/neobaraka-thumbs');
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+        $cache = $dir . DIRECTORY_SEPARATOR . preg_replace('/[^a-z0-9_-]/i', '', $cacheKey) . '-' . $size . '.jpg';
+        if (is_file($cache)) {
+            return $cache;
+        }
+
+        if (!function_exists('imagecreatefromstring') || !is_file($srcPath)) {
+            return null;
+        }
+        $raw = @file_get_contents($srcPath);
+        if ($raw === false) {
+            return null;
+        }
+        $info = @getimagesizefromstring($raw);
+        if (!$info || ($info[0] * $info[1]) > 12000000) {
+            return null;
+        }
+        $src = @imagecreatefromstring($raw);
+        unset($raw);
+        if (!$src) {
+            return null;
+        }
+
+        $w = imagesx($src);
+        $h = imagesy($src);
+        $side = min($w, $h);
+        $sx = (int) floor(($w - $side) / 2);
+        $sy = (int) floor(($h - $side) / 2);
+
+        $dst = imagecreatetruecolor($size, $size);
+        imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255));
+        imagecopyresampled($dst, $src, 0, 0, $sx, $sy, $size, $size, $side, $side);
+        imagedestroy($src);
+
+        $ok = @imagejpeg($dst, $cache, 82);
+        imagedestroy($dst);
+        if (!$ok) {
+            @unlink($cache);
+            return null;
+        }
+        @chmod($cache, 0664);
+        return $cache;
+    }
+
     public static function deleteAttachmentFile($filename)
     {
         $path = self::attachmentPath($filename);
