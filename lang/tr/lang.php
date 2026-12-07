@@ -98,7 +98,7 @@
         'kind_file' => 'Dosya',
         'kind_link' => 'Bağlantı',
         'type_attachment_comment' => 'Ek yorumu',
-        'type_neobook' => 'NeoBook yorumu',
+        'type_neobook' => 'neoprofile yorumu',
         'type_attachment_view' => 'Ek bakışları',
         'traffic_logs' => 'Trafik kayıtları',
         'traffic_started' => 'Başlangıç',
