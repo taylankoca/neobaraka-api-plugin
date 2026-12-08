@@ -84,3 +84,5 @@
 1.0.29:
     - 'NeoBook pages, profile comments and chosen profile pictures'
     - neobook.php
+1.0.30:
+    - 'Move entries between titles with bkz stub and author notice'

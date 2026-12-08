@@ -49,6 +49,35 @@
         </div>
     <?= Form::close() ?>
 
+    <div class="form-preview" style="margin-top: 24px; padding: 16px; border: 1px solid #ddd; background: #fafafa;">
+        <h4 style="margin-top: 0;">Baslik birlestir / tasi</h4>
+        <p class="help-block">
+            Bu basliktaki tum entry'leri hedef basliga tasir; kaynak baslikta
+            <code>(bkz: hedef)</code> birakir. Entry yazarlarina bildirim gider.
+            Hedef yoksa yeni baslik acilir.
+        </p>
+        <?= Form::open() ?>
+            <div class="form-group">
+                <label>Hedef baslik (ad, slug veya id)</label>
+                <input
+                    type="text"
+                    name="target_title"
+                    class="form-control"
+                    placeholder="ornek: kutuphane rezerve"
+                    autocomplete="off"
+                />
+            </div>
+            <button
+                type="button"
+                class="btn btn-warning"
+                data-request="onMergeInto"
+                data-request-confirm="Tum entry'ler hedef basliga tasinacak ve burada bkz kalacak. Emin misin?"
+                data-load-indicator="Tasiniyor...">
+                Entry'leri tasi
+            </button>
+        <?= Form::close() ?>
+    </div>
+
 <?php else: ?>
     <p class="flash-message static error"><?= e(trans($this->fatalError)) ?></p>
     <p><a href="<?= Backend::url('livstag/neobaraka/titles') ?>" class="btn btn-default"><?= e(trans('backend::lang.form.return_to_list')) ?></a></p>

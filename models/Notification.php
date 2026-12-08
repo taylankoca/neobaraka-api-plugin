@@ -1,6 +1,7 @@
 <?php namespace Livstag\Neobaraka\Models;
 
 use Model;
+use Livstag\Neobaraka\Models\Title;
 use Livstag\Neobaraka\Models\User;
 
 /**
@@ -47,6 +48,7 @@ class Notification extends Model
             'photo_view'    => 'livstag.neobaraka::lang.neobaraka.type_photo_view',
             'attachment_comment' => 'livstag.neobaraka::lang.neobaraka.type_attachment_comment',
             'neobook' => 'livstag.neobaraka::lang.neobaraka.type_neobook',
+            'entry_moved' => 'livstag.neobaraka::lang.neobaraka.type_entry_moved',
         ];
     }
 
@@ -62,6 +64,14 @@ class Notification extends Model
         ];
         if (in_array($this->type, ['vote', 'fav'], true) && (int) $this->reference_id > 0) {
             $data['entryId'] = (int) $this->reference_id;
+        }
+        if ($this->type === 'entry_moved' && (int) $this->reference_id > 0) {
+            $data['titleId'] = (int) $this->reference_id;
+            $target = Title::find((int) $this->reference_id);
+            if ($target) {
+                $data['title'] = $target->title;
+                $data['slug'] = $target->slug;
+            }
         }
         return $data;
     }

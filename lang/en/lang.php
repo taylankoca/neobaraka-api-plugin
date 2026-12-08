@@ -99,6 +99,7 @@
         'kind_link' => 'Link',
         'type_attachment_comment' => 'Attachment comment',
         'type_neobook' => 'neoprofile comment',
+        'type_entry_moved' => 'Entry move',
         'type_attachment_view' => 'Attachment views',
         'traffic_logs' => 'Traffic logs',
         'traffic_started' => 'Started',
