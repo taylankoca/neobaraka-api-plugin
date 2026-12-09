@@ -162,20 +162,20 @@ class NeoCourse
                 'math' => '\\nabla f = \\lambda \\nabla g',
                 'choices' => [
                     [
-                        'en' => '\\nabla f = 0 and \\nabla g = 0 separately',
-                        'tr' => '\\nabla f = 0 ve \\nabla g = 0 ayri ayri',
+                        'en' => '\\(\\nabla f = 0\\) and \\(\\nabla g = 0\\) separately',
+                        'tr' => '\\(\\nabla f = 0\\) ve \\(\\nabla g = 0\\) ayri ayri',
                     ],
                     [
-                        'en' => '\\nabla f is parallel to \\nabla g, i.e. \\nabla f = \\lambda \\nabla g',
-                        'tr' => '\\nabla f, \\nabla g ye paraleldir; yani \\nabla f = \\lambda \\nabla g',
+                        'en' => '\\(\\nabla f\\) is parallel to \\(\\nabla g\\), i.e. \\(\\nabla f = \\lambda \\nabla g\\)',
+                        'tr' => '\\(\\nabla f\\), \\(\\nabla g\\) ye paraleldir; yani \\(\\nabla f = \\lambda \\nabla g\\)',
                     ],
                     [
-                        'en' => 'f = g and \\lambda = 1',
-                        'tr' => 'f = g ve \\lambda = 1',
+                        'en' => '\\(f = g\\) and \\(\\lambda = 1\\)',
+                        'tr' => '\\(f = g\\) ve \\(\\lambda = 1\\)',
                     ],
                     [
-                        'en' => 'Hessian(f) = \\lambda Hessian(g)',
-                        'tr' => 'Hessian(f) = \\lambda Hessian(g)',
+                        'en' => '\\(\\mathrm{Hessian}(f) = \\lambda\\,\\mathrm{Hessian}(g)\\)',
+                        'tr' => '\\(\\mathrm{Hessian}(f) = \\lambda\\,\\mathrm{Hessian}(g)\\)',
                     ],
                 ],
                 'correct' => 1,
@@ -188,8 +188,8 @@ class NeoCourse
             [
                 'id' => 'lm3',
                 'prompt' => [
-                    'en' => 'Geometrically, \\nabla f = \\lambda \\nabla g means…',
-                    'tr' => 'Geometrik olarak \\nabla f = \\lambda \\nabla g ne anlama gelir?',
+                    'en' => 'Geometrically, \\(\\nabla f = \\lambda \\nabla g\\) means…',
+                    'tr' => 'Geometrik olarak \\(\\nabla f = \\lambda \\nabla g\\) ne anlama gelir?',
                 ],
                 'math' => null,
                 'choices' => [
@@ -226,26 +226,26 @@ class NeoCourse
                 'math' => 'f(x,y)=x+y,\\quad g(x,y)=x^2+y^2-1',
                 'choices' => [
                     [
-                        'en' => '\\nabla f=(1,1), \\nabla g=(2x,2y), plus x^2+y^2=1',
-                        'tr' => '\\nabla f=(1,1), \\nabla g=(2x,2y) ve x^2+y^2=1',
+                        'en' => '\\(\\nabla f=(1,1)\\), \\(\\nabla g=(2x,2y)\\), plus \\(x^2+y^2=1\\)',
+                        'tr' => '\\(\\nabla f=(1,1)\\), \\(\\nabla g=(2x,2y)\\) ve \\(x^2+y^2=1\\)',
                     ],
                     [
-                        'en' => '\\nabla f=(x,y), \\nabla g=(1,1), plus x+y=1',
-                        'tr' => '\\nabla f=(x,y), \\nabla g=(1,1) ve x+y=1',
+                        'en' => '\\(\\nabla f=(x,y)\\), \\(\\nabla g=(1,1)\\), plus \\(x+y=1\\)',
+                        'tr' => '\\(\\nabla f=(x,y)\\), \\(\\nabla g=(1,1)\\) ve \\(x+y=1\\)',
                     ],
                     [
-                        'en' => 'only solve x+y=1 with no gradients',
-                        'tr' => 'gradyan olmadan sadece x+y=1 coz',
+                        'en' => 'only solve \\(x+y=1\\) with no gradients',
+                        'tr' => 'gradyan olmadan sadece \\(x+y=1\\) coz',
                     ],
                     [
-                        'en' => 'set f=g and ignore \\lambda',
-                        'tr' => 'f=g yaz ve \\lambda yi yok say',
+                        'en' => 'set \\(f=g\\) and ignore \\(\\lambda\\)',
+                        'tr' => '\\(f=g\\) yaz ve \\(\\lambda\\) yi yok say',
                     ],
                 ],
                 'correct' => 0,
                 'explain' => [
-                    'en' => 'Equate (1,1)=\\lambda(2x,2y) and keep the circle constraint.',
-                    'tr' => '(1,1)=\\lambda(2x,2y) yaz ve cember kisitini koru.',
+                    'en' => 'Equate \\((1,1)=\\lambda(2x,2y)\\) and keep the circle constraint.',
+                    'tr' => '\\((1,1)=\\lambda(2x,2y)\\) yaz ve cember kisitini koru.',
                 ],
                 'xp' => 16,
             ],
@@ -257,37 +257,37 @@ class NeoCourse
                 ],
                 'math' => null,
                 'choices' => [
-                    ['en' => '0', 'tr' => '0'],
-                    ['en' => '1', 'tr' => '1'],
-                    ['en' => '\\sqrt{2}', 'tr' => '\\sqrt{2}'],
-                    ['en' => '2', 'tr' => '2'],
+                    ['en' => '\\(0\\)', 'tr' => '\\(0\\)'],
+                    ['en' => '\\(1\\)', 'tr' => '\\(1\\)'],
+                    ['en' => '\\(\\sqrt{2}\\)', 'tr' => '\\(\\sqrt{2}\\)'],
+                    ['en' => '\\(2\\)', 'tr' => '\\(2\\)'],
                 ],
                 'correct' => 2,
                 'explain' => [
-                    'en' => 'From (1,1)=\\lambda(2x,2y) one gets x=y, so 2x^2=1 and f=\\sqrt{2} at the outer point.',
-                    'tr' => '(1,1)=\\lambda(2x,2y) den x=y gelir; 2x^2=1 ve distaki noktada f=\\sqrt{2}.',
+                    'en' => 'From \\((1,1)=\\lambda(2x,2y)\\) one gets \\(x=y\\), so \\(2x^2=1\\) and \\(f=\\sqrt{2}\\) at the outer point.',
+                    'tr' => '\\((1,1)=\\lambda(2x,2y)\\) den \\(x=y\\) gelir; \\(2x^2=1\\) ve distaki noktada \\(f=\\sqrt{2}\\).',
                 ],
                 'xp' => 16,
             ],
             [
                 'id' => 'lm6',
                 'prompt' => [
-                    'en' => 'The multiplier \\lambda often represents…',
-                    'tr' => '\\lambda carpani genellikle sunu temsil eder…',
+                    'en' => 'The multiplier \\(\\lambda\\) often represents…',
+                    'tr' => '\\(\\lambda\\) carpani genellikle sunu temsil eder…',
                 ],
                 'math' => null,
                 'choices' => [
                     [
-                        'en' => 'the volume enclosed by g=c',
-                        'tr' => 'g=c nin kapladigi hacmi',
+                        'en' => 'the volume enclosed by \\(g=c\\)',
+                        'tr' => '\\(g=c\\) nin kapladigi hacmi',
                     ],
                     [
-                        'en' => 'how fast the optimal f changes if the constraint constant c moves',
-                        'tr' => 'kisit sabiti c degisince optimal f nin ne kadar hizli degistigini',
+                        'en' => 'how fast the optimal \\(f\\) changes if the constraint constant \\(c\\) moves',
+                        'tr' => 'kisit sabiti \\(c\\) degisince optimal \\(f\\) nin ne kadar hizli degistigini',
                     ],
                     [
-                        'en' => 'the determinant of the Jacobian of g',
-                        'tr' => 'g nin Jacobian determinantini',
+                        'en' => 'the determinant of the Jacobian of \\(g\\)',
+                        'tr' => '\\(g\\) nin Jacobian determinantini',
                     ],
                     [
                         'en' => 'a Lagrange remainder in Taylor series',
@@ -296,8 +296,8 @@ class NeoCourse
                 ],
                 'correct' => 1,
                 'explain' => [
-                    'en' => 'Sensitivity: df*/dc relates to \\lambda for many standard setups.',
-                    'tr' => 'Duyarlilik: bircok standart kurulumda df*/dc, \\lambda ile iliskilidir.',
+                    'en' => 'Sensitivity: \\(df^*/dc\\) relates to \\(\\lambda\\) for many standard setups.',
+                    'tr' => 'Duyarlilik: bircok standart kurulumda \\(df^*/dc\\), \\(\\lambda\\) ile iliskilidir.',
                 ],
                 'xp' => 12,
             ],
@@ -314,8 +314,8 @@ class NeoCourse
                         'tr' => 'f lineer olmali',
                     ],
                     [
-                        'en' => '\\nabla g \\neq 0 at the point (constraint qualification)',
-                        'tr' => 'noktada \\nabla g \\neq 0 (kisit yeterliligi)',
+                        'en' => '\\(\\nabla g \\neq 0\\) at the point (constraint qualification)',
+                        'tr' => 'noktada \\(\\nabla g \\neq 0\\) (kisit yeterliligi)',
                     ],
                     [
                         'en' => 'g must be a polynomial of degree 2',
@@ -328,40 +328,40 @@ class NeoCourse
                 ],
                 'correct' => 1,
                 'explain' => [
-                    'en' => 'If \\nabla g=0 the parallel-gradient picture can fail; those points need separate checks.',
-                    'tr' => '\\nabla g=0 ise paralel-gradyan resmi bozulabilir; bu noktalar ayri kontrol edilmeli.',
+                    'en' => 'If \\(\\nabla g=0\\) the parallel-gradient picture can fail; those points need separate checks.',
+                    'tr' => '\\(\\nabla g=0\\) ise paralel-gradyan resmi bozulabilir; bu noktalar ayri kontrol edilmeli.',
                 ],
                 'xp' => 14,
             ],
             [
                 'id' => 'lm8',
                 'prompt' => [
-                    'en' => 'With two constraints g=c and h=d in R^3, the condition becomes…',
-                    'tr' => 'R^3 te iki kisit g=c ve h=d varken kosul…',
+                    'en' => 'With two constraints \\(g=c\\) and \\(h=d\\) in \\(\\mathbb{R}^3\\), the condition becomes…',
+                    'tr' => '\\(\\mathbb{R}^3\\) te iki kisit \\(g=c\\) ve \\(h=d\\) varken kosul…',
                 ],
                 'math' => '\\nabla f = \\lambda \\nabla g + \\mu \\nabla h',
                 'choices' => [
                     [
-                        'en' => '\\nabla f must vanish alone',
-                        'tr' => '\\nabla f tek basina sifir olmali',
+                        'en' => '\\(\\nabla f\\) must vanish alone',
+                        'tr' => '\\(\\nabla f\\) tek basina sifir olmali',
                     ],
                     [
-                        'en' => '\\nabla f lies in the span of \\nabla g and \\nabla h',
-                        'tr' => '\\nabla f, \\nabla g ve \\nabla h nin gerdigi uzaydadir',
+                        'en' => '\\(\\nabla f\\) lies in the span of \\(\\nabla g\\) and \\(\\nabla h\\)',
+                        'tr' => '\\(\\nabla f\\), \\(\\nabla g\\) ve \\(\\nabla h\\) nin gerdigi uzaydadir',
                     ],
                     [
-                        'en' => 'only \\lambda is used; \\mu is always zero',
-                        'tr' => 'sadece \\lambda kullanilir; \\mu hep sifirdir',
+                        'en' => 'only \\(\\lambda\\) is used; \\(\\mu\\) is always zero',
+                        'tr' => 'sadece \\(\\lambda\\) kullanilir; \\(\\mu\\) hep sifirdir',
                     ],
                     [
-                        'en' => 'f=g+h',
-                        'tr' => 'f=g+h',
+                        'en' => '\\(f=g+h\\)',
+                        'tr' => '\\(f=g+h\\)',
                     ],
                 ],
                 'correct' => 1,
                 'explain' => [
-                    'en' => 'Two multipliers appear; \\nabla f is a linear combination of the constraint gradients.',
-                    'tr' => 'Iki carpan cikar; \\nabla f, kisit gradyanlarinin lineer bilesimidir.',
+                    'en' => 'Two multipliers appear; \\(\\nabla f\\) is a linear combination of the constraint gradients.',
+                    'tr' => 'Iki carpan cikar; \\(\\nabla f\\), kisit gradyanlarinin lineer bilesimidir.',
                 ],
                 'xp' => 14,
             ],
