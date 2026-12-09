@@ -478,9 +478,10 @@ class NeoCourse
     /**
      * @return array{ok:bool,correct?:bool,xpGained?:int,progress?:array,explain?:string,error?:string,friends?:array}
      */
-    public static function answer($userId, $lessonId, $questionId, $choice, $lang = 'en')
+    public static function answer($userId, $lessonId, $questionId, $choice, $lang = 'en', $practice = false)
     {
         $lang = self::normalizeLang($lang);
+        $practice = (bool) $practice;
         $meta = self::lessonMeta($lessonId, $lang);
         if (!$meta) {
             return ['ok' => false, 'error' => 'Lesson not found.'];
@@ -513,7 +514,8 @@ class NeoCourse
 
         $correct = $choice === (int) $q['correct'];
         $xpGained = 0;
-        if ($correct && !$already) {
+        // Practice / restart runs never award XP or mark new answers.
+        if ($correct && !$already && !$practice) {
             $xpGained = (int) $q['xp'];
             $row->xp = (int) $row->xp + $xpGained;
             $row->correct_count = (int) $row->correct_count + 1;
