@@ -6,20 +6,56 @@ use Livstag\Neobaraka\Models\User;
 
 class NeoCourse
 {
+    public static function normalizeLang($lang)
+    {
+        $lang = strtolower(trim((string) $lang));
+        return $lang === 'tr' ? 'tr' : 'en';
+    }
+
+    public static function pick($value, $lang)
+    {
+        $lang = self::normalizeLang($lang);
+        if (is_array($value)) {
+            if (isset($value[$lang]) && $value[$lang] !== '') {
+                return $value[$lang];
+            }
+            if (isset($value['en'])) {
+                return $value['en'];
+            }
+            if (isset($value['tr'])) {
+                return $value['tr'];
+            }
+            return '';
+        }
+        return $value;
+    }
+
     public static function catalog()
     {
         return [
             [
                 'id' => 'math120',
                 'code' => 'MATH 120',
-                'title' => 'Calculus of Several Variables',
-                'blurb' => 'METU style multivariable calculus drills.',
+                'title' => [
+                    'en' => 'Calculus of Several Variables',
+                    'tr' => 'Cok Degiskenli Kalkulus',
+                ],
+                'blurb' => [
+                    'en' => 'METU style multivariable calculus drills.',
+                    'tr' => 'ODTU tarzi cok degiskenli kalkulus alistirmalari.',
+                ],
                 'chapters' => [
                     [
                         'id' => '14.3',
                         'lessonId' => 'math120-14-3',
-                        'title' => 'Lagrange multipliers',
-                        'blurb' => 'Optimize f subject to g = c using gradients.',
+                        'title' => [
+                            'en' => 'Lagrange multipliers',
+                            'tr' => 'Lagrange carpanlari',
+                        ],
+                        'blurb' => [
+                            'en' => 'Optimize f subject to g = c using gradients.',
+                            'tr' => 'g = c kisiti altinda f yi gradyanlarla optimize et.',
+                        ],
                         'questionCount' => count(self::lessonQuestions('math120-14-3')),
                     ],
                 ],
@@ -27,19 +63,50 @@ class NeoCourse
         ];
     }
 
-    public static function lessonMeta($lessonId)
+    public static function localizedCatalog($lang)
     {
+        $lang = self::normalizeLang($lang);
+        $out = [];
+        foreach (self::catalog() as $course) {
+            $chapters = [];
+            foreach ($course['chapters'] as $ch) {
+                $chapters[] = [
+                    'id' => $ch['id'],
+                    'lessonId' => $ch['lessonId'],
+                    'title' => self::pick($ch['title'], $lang),
+                    'titleEn' => self::pick($ch['title'], 'en'),
+                    'titleTr' => self::pick($ch['title'], 'tr'),
+                    'blurb' => self::pick($ch['blurb'], $lang),
+                    'questionCount' => (int) $ch['questionCount'],
+                ];
+            }
+            $out[] = [
+                'id' => $course['id'],
+                'code' => $course['code'],
+                'title' => self::pick($course['title'], $lang),
+                'titleEn' => self::pick($course['title'], 'en'),
+                'titleTr' => self::pick($course['title'], 'tr'),
+                'blurb' => self::pick($course['blurb'], $lang),
+                'chapters' => $chapters,
+            ];
+        }
+        return $out;
+    }
+
+    public static function lessonMeta($lessonId, $lang = 'en')
+    {
+        $lang = self::normalizeLang($lang);
         foreach (self::catalog() as $course) {
             foreach ($course['chapters'] as $chapter) {
                 if ($chapter['lessonId'] === $lessonId) {
                     return [
                         'courseId' => $course['id'],
                         'courseCode' => $course['code'],
-                        'courseTitle' => $course['title'],
+                        'courseTitle' => self::pick($course['title'], $lang),
                         'chapterId' => $chapter['id'],
                         'lessonId' => $chapter['lessonId'],
-                        'title' => $chapter['title'],
-                        'blurb' => $chapter['blurb'],
+                        'title' => self::pick($chapter['title'], $lang),
+                        'blurb' => self::pick($chapter['blurb'], $lang),
                     ];
                 }
             }
@@ -56,128 +123,265 @@ class NeoCourse
         return [
             [
                 'id' => 'lm1',
-                'prompt' => 'Lagrange multipliers are mainly used to…',
+                'prompt' => [
+                    'en' => 'Lagrange multipliers are mainly used to…',
+                    'tr' => 'Lagrange carpanlari esas olarak sunun icin kullanilir…',
+                ],
                 'math' => null,
                 'choices' => [
-                    'integrate a vector field over a surface',
-                    'find extrema of f subject to a constraint g = c',
-                    'compute the curl of a gradient',
-                    'solve linear systems by row reduction',
+                    [
+                        'en' => 'integrate a vector field over a surface',
+                        'tr' => 'bir vektor alanini bir yuzey uzerinde integrallemek',
+                    ],
+                    [
+                        'en' => 'find extrema of f subject to a constraint g = c',
+                        'tr' => 'g = c kisiti altinda f nin ekstremumlarini bulmak',
+                    ],
+                    [
+                        'en' => 'compute the curl of a gradient',
+                        'tr' => 'bir gradyanin curlunu hesaplamak',
+                    ],
+                    [
+                        'en' => 'solve linear systems by row reduction',
+                        'tr' => 'lineer sistemleri satir indirgeme ile cozmek',
+                    ],
                 ],
                 'correct' => 1,
-                'explain' => 'The method finds candidate max/min of f on the level set g = c.',
+                'explain' => [
+                    'en' => 'The method finds candidate max/min of f on the level set g = c.',
+                    'tr' => 'Yontem, g = c duzey kumesi uzerinde f nin aday max/min noktalarini bulur.',
+                ],
                 'xp' => 12,
             ],
             [
                 'id' => 'lm2',
-                'prompt' => 'At a constrained extremum (with regular constraint), which relation holds?',
+                'prompt' => [
+                    'en' => 'At a constrained extremum (with regular constraint), which relation holds?',
+                    'tr' => 'Duzenli bir kisit altinda ekstremumda hangi baginti gecerlidir?',
+                ],
                 'math' => '\\nabla f = \\lambda \\nabla g',
                 'choices' => [
-                    '\\nabla f = 0 and \\nabla g = 0 separately',
-                    '\\nabla f is parallel to \\nabla g, i.e. \\nabla f = \\lambda \\nabla g',
-                    'f = g and \\lambda = 1',
-                    'Hessian(f) = \\lambda Hessian(g)',
+                    [
+                        'en' => '\\nabla f = 0 and \\nabla g = 0 separately',
+                        'tr' => '\\nabla f = 0 ve \\nabla g = 0 ayri ayri',
+                    ],
+                    [
+                        'en' => '\\nabla f is parallel to \\nabla g, i.e. \\nabla f = \\lambda \\nabla g',
+                        'tr' => '\\nabla f, \\nabla g ye paraleldir; yani \\nabla f = \\lambda \\nabla g',
+                    ],
+                    [
+                        'en' => 'f = g and \\lambda = 1',
+                        'tr' => 'f = g ve \\lambda = 1',
+                    ],
+                    [
+                        'en' => 'Hessian(f) = \\lambda Hessian(g)',
+                        'tr' => 'Hessian(f) = \\lambda Hessian(g)',
+                    ],
                 ],
                 'correct' => 1,
-                'explain' => 'Gradients must be parallel so there is no feasible direction that increases f.',
+                'explain' => [
+                    'en' => 'Gradients must be parallel so there is no feasible direction that increases f.',
+                    'tr' => 'Gradyanlar paralel olmali ki f yi artiran uygun bir yon kalmasin.',
+                ],
                 'xp' => 14,
             ],
             [
                 'id' => 'lm3',
-                'prompt' => 'Geometrically, \\nabla f = \\lambda \\nabla g means…',
+                'prompt' => [
+                    'en' => 'Geometrically, \\nabla f = \\lambda \\nabla g means…',
+                    'tr' => 'Geometrik olarak \\nabla f = \\lambda \\nabla g ne anlama gelir?',
+                ],
                 'math' => null,
                 'choices' => [
-                    'the level curves of f and g are tangent',
-                    'f and g are orthogonal polynomials',
-                    'the constraint surface has zero curvature',
-                    'f is constant everywhere',
+                    [
+                        'en' => 'the level curves of f and g are tangent',
+                        'tr' => 'f ve g nin duzey egrileri tegettir',
+                    ],
+                    [
+                        'en' => 'f and g are orthogonal polynomials',
+                        'tr' => 'f ve g ortogonal polinomlardir',
+                    ],
+                    [
+                        'en' => 'the constraint surface has zero curvature',
+                        'tr' => 'kisit yuzeyinin egriligi sifirdir',
+                    ],
+                    [
+                        'en' => 'f is constant everywhere',
+                        'tr' => 'f her yerde sabittir',
+                    ],
                 ],
                 'correct' => 0,
-                'explain' => 'Shared normals imply the contours touch; that is the first-order necessary condition.',
+                'explain' => [
+                    'en' => 'Shared normals imply the contours touch; that is the first-order necessary condition.',
+                    'tr' => 'Ortak normaller, konturlarin degdigini gosterir; bu birinci mertebe gerekli kosuldur.',
+                ],
                 'xp' => 12,
             ],
             [
                 'id' => 'lm4',
-                'prompt' => 'Maximize f(x,y)=x+y on x^2+y^2=1. A correct Lagrange setup is…',
+                'prompt' => [
+                    'en' => 'Maximize f(x,y)=x+y on x^2+y^2=1. A correct Lagrange setup is…',
+                    'tr' => 'x^2+y^2=1 uzerinde f(x,y)=x+y yi maksimize et. Dogru Lagrange kurulumu…',
+                ],
                 'math' => 'f(x,y)=x+y,\\quad g(x,y)=x^2+y^2-1',
                 'choices' => [
-                    '\\nabla f=(1,1), \\nabla g=(2x,2y), plus x^2+y^2=1',
-                    '\\nabla f=(x,y), \\nabla g=(1,1), plus x+y=1',
-                    'only solve x+y=1 with no gradients',
-                    'set f=g and ignore \\lambda',
+                    [
+                        'en' => '\\nabla f=(1,1), \\nabla g=(2x,2y), plus x^2+y^2=1',
+                        'tr' => '\\nabla f=(1,1), \\nabla g=(2x,2y) ve x^2+y^2=1',
+                    ],
+                    [
+                        'en' => '\\nabla f=(x,y), \\nabla g=(1,1), plus x+y=1',
+                        'tr' => '\\nabla f=(x,y), \\nabla g=(1,1) ve x+y=1',
+                    ],
+                    [
+                        'en' => 'only solve x+y=1 with no gradients',
+                        'tr' => 'gradyan olmadan sadece x+y=1 coz',
+                    ],
+                    [
+                        'en' => 'set f=g and ignore \\lambda',
+                        'tr' => 'f=g yaz ve \\lambda yi yok say',
+                    ],
                 ],
                 'correct' => 0,
-                'explain' => 'Equate (1,1)=\\lambda(2x,2y) and keep the circle constraint.',
+                'explain' => [
+                    'en' => 'Equate (1,1)=\\lambda(2x,2y) and keep the circle constraint.',
+                    'tr' => '(1,1)=\\lambda(2x,2y) yaz ve cember kisitini koru.',
+                ],
                 'xp' => 16,
             ],
             [
                 'id' => 'lm5',
-                'prompt' => 'For f=x+y on the unit circle, the maximum value is…',
+                'prompt' => [
+                    'en' => 'For f=x+y on the unit circle, the maximum value is…',
+                    'tr' => 'Birim cember uzerinde f=x+y icin maksimum deger…',
+                ],
                 'math' => null,
                 'choices' => [
-                    '0',
-                    '1',
-                    '\\sqrt{2}',
-                    '2',
+                    ['en' => '0', 'tr' => '0'],
+                    ['en' => '1', 'tr' => '1'],
+                    ['en' => '\\sqrt{2}', 'tr' => '\\sqrt{2}'],
+                    ['en' => '2', 'tr' => '2'],
                 ],
                 'correct' => 2,
-                'explain' => 'From (1,1)=\\lambda(2x,2y) one gets x=y, so 2x^2=1 and f=\\sqrt{2} at the outer point.',
+                'explain' => [
+                    'en' => 'From (1,1)=\\lambda(2x,2y) one gets x=y, so 2x^2=1 and f=\\sqrt{2} at the outer point.',
+                    'tr' => '(1,1)=\\lambda(2x,2y) den x=y gelir; 2x^2=1 ve distaki noktada f=\\sqrt{2}.',
+                ],
                 'xp' => 16,
             ],
             [
                 'id' => 'lm6',
-                'prompt' => 'The multiplier \\lambda often represents…',
+                'prompt' => [
+                    'en' => 'The multiplier \\lambda often represents…',
+                    'tr' => '\\lambda carpani genellikle sunu temsil eder…',
+                ],
                 'math' => null,
                 'choices' => [
-                    'the volume enclosed by g=c',
-                    'how fast the optimal f changes if the constraint constant c moves',
-                    'the determinant of the Jacobian of g',
-                    'a Lagrange remainder in Taylor series',
+                    [
+                        'en' => 'the volume enclosed by g=c',
+                        'tr' => 'g=c nin kapladigi hacmi',
+                    ],
+                    [
+                        'en' => 'how fast the optimal f changes if the constraint constant c moves',
+                        'tr' => 'kisit sabiti c degisince optimal f nin ne kadar hizli degistigini',
+                    ],
+                    [
+                        'en' => 'the determinant of the Jacobian of g',
+                        'tr' => 'g nin Jacobian determinantini',
+                    ],
+                    [
+                        'en' => 'a Lagrange remainder in Taylor series',
+                        'tr' => 'Taylor serisindeki Lagrange kalanini',
+                    ],
                 ],
                 'correct' => 1,
-                'explain' => 'Sensitivity: df*/dc relates to \\lambda for many standard setups.',
+                'explain' => [
+                    'en' => 'Sensitivity: df*/dc relates to \\lambda for many standard setups.',
+                    'tr' => 'Duyarlilik: bircok standart kurulumda df*/dc, \\lambda ile iliskilidir.',
+                ],
                 'xp' => 12,
             ],
             [
                 'id' => 'lm7',
-                'prompt' => 'A regularity assumption usually needed is…',
+                'prompt' => [
+                    'en' => 'A regularity assumption usually needed is…',
+                    'tr' => 'Genelde gereken duzenlilik varsayimi…',
+                ],
                 'math' => null,
                 'choices' => [
-                    'f must be linear',
-                    '\\nabla g \\neq 0 at the point (constraint qualification)',
-                    'g must be a polynomial of degree 2',
-                    'the domain must be discrete',
+                    [
+                        'en' => 'f must be linear',
+                        'tr' => 'f lineer olmali',
+                    ],
+                    [
+                        'en' => '\\nabla g \\neq 0 at the point (constraint qualification)',
+                        'tr' => 'noktada \\nabla g \\neq 0 (kisit yeterliligi)',
+                    ],
+                    [
+                        'en' => 'g must be a polynomial of degree 2',
+                        'tr' => 'g ikinci dereceden polinom olmali',
+                    ],
+                    [
+                        'en' => 'the domain must be discrete',
+                        'tr' => 'tanim kumesi ayrik olmali',
+                    ],
                 ],
                 'correct' => 1,
-                'explain' => 'If \\nabla g=0 the parallel-gradient picture can fail; those points need separate checks.',
+                'explain' => [
+                    'en' => 'If \\nabla g=0 the parallel-gradient picture can fail; those points need separate checks.',
+                    'tr' => '\\nabla g=0 ise paralel-gradyan resmi bozulabilir; bu noktalar ayri kontrol edilmeli.',
+                ],
                 'xp' => 14,
             ],
             [
                 'id' => 'lm8',
-                'prompt' => 'With two constraints g=c and h=d in R^3, the condition becomes…',
+                'prompt' => [
+                    'en' => 'With two constraints g=c and h=d in R^3, the condition becomes…',
+                    'tr' => 'R^3 te iki kisit g=c ve h=d varken kosul…',
+                ],
                 'math' => '\\nabla f = \\lambda \\nabla g + \\mu \\nabla h',
                 'choices' => [
-                    '\\nabla f must vanish alone',
-                    '\\nabla f lies in the span of \\nabla g and \\nabla h',
-                    'only \\lambda is used; \\mu is always zero',
-                    'f=g+h',
+                    [
+                        'en' => '\\nabla f must vanish alone',
+                        'tr' => '\\nabla f tek basina sifir olmali',
+                    ],
+                    [
+                        'en' => '\\nabla f lies in the span of \\nabla g and \\nabla h',
+                        'tr' => '\\nabla f, \\nabla g ve \\nabla h nin gerdigi uzaydadir',
+                    ],
+                    [
+                        'en' => 'only \\lambda is used; \\mu is always zero',
+                        'tr' => 'sadece \\lambda kullanilir; \\mu hep sifirdir',
+                    ],
+                    [
+                        'en' => 'f=g+h',
+                        'tr' => 'f=g+h',
+                    ],
                 ],
                 'correct' => 1,
-                'explain' => 'Two multipliers appear; \\nabla f is a linear combination of the constraint gradients.',
+                'explain' => [
+                    'en' => 'Two multipliers appear; \\nabla f is a linear combination of the constraint gradients.',
+                    'tr' => 'Iki carpan cikar; \\nabla f, kisit gradyanlarinin lineer bilesimidir.',
+                ],
                 'xp' => 14,
             ],
         ];
     }
 
-    public static function publicQuestions($lessonId)
+    public static function publicQuestions($lessonId, $lang = 'en')
     {
+        $lang = self::normalizeLang($lang);
         $out = [];
         foreach (self::lessonQuestions($lessonId) as $q) {
+            $choices = [];
+            foreach ($q['choices'] as $choice) {
+                $choices[] = self::pick($choice, $lang);
+            }
             $out[] = [
                 'id' => $q['id'],
-                'prompt' => $q['prompt'],
+                'prompt' => self::pick($q['prompt'], $lang),
                 'math' => $q['math'],
-                'choices' => $q['choices'],
+                'choices' => $choices,
                 'xp' => (int) $q['xp'],
             ];
         }
@@ -269,11 +473,12 @@ class NeoCourse
     }
 
     /**
-     * @return array{ok:bool,correct?:bool,xpGained?:int,progress?:array,explain?:string,error?:string}
+     * @return array{ok:bool,correct?:bool,xpGained?:int,progress?:array,explain?:string,error?:string,friends?:array}
      */
-    public static function answer($userId, $lessonId, $questionId, $choice)
+    public static function answer($userId, $lessonId, $questionId, $choice, $lang = 'en')
     {
-        $meta = self::lessonMeta($lessonId);
+        $lang = self::normalizeLang($lang);
+        $meta = self::lessonMeta($lessonId, $lang);
         if (!$meta) {
             return ['ok' => false, 'error' => 'Lesson not found.'];
         }
@@ -318,7 +523,7 @@ class NeoCourse
             'ok' => true,
             'correct' => $correct,
             'xpGained' => $xpGained,
-            'explain' => $q['explain'],
+            'explain' => self::pick($q['explain'], $lang),
             'progress' => self::progressFor($userId, $lessonId),
             'friends' => self::friendsBoard($userId, $lessonId),
         ];
