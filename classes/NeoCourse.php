@@ -1,5 +1,6 @@
 <?php namespace Livstag\Neobaraka\Classes;
 
+use Illuminate\Support\Facades\DB;
 use Livstag\Neobaraka\Models\CourseProgress;
 use Livstag\Neobaraka\Models\Follower;
 use Livstag\Neobaraka\Models\User;
@@ -473,6 +474,52 @@ class NeoCourse
             $map[$row->lesson_id] = (int) $row->xp;
         }
         return $map;
+    }
+
+    /**
+     * Global XP ranking across all lessons.
+     */
+    public static function hallOfFame($limit = 25, $viewerId = null)
+    {
+        $limit = max(1, min(50, (int) $limit));
+        $rows = DB::table('livstag_neobaraka_course_progress')
+            ->select('user_id', DB::raw('SUM(xp) as total_xp'), DB::raw('SUM(correct_count) as total_correct'))
+            ->groupBy('user_id')
+            ->havingRaw('SUM(xp) > 0')
+            ->orderByDesc('total_xp')
+            ->orderBy('user_id')
+            ->limit($limit)
+            ->get();
+
+        $ids = [];
+        foreach ($rows as $row) {
+            $ids[] = (int) $row->user_id;
+        }
+        if (!$ids) {
+            return [];
+        }
+
+        Avatars::load($ids);
+        $users = User::whereIn('id', $ids)->get()->keyBy('id');
+        $board = [];
+        $rank = 0;
+        foreach ($rows as $row) {
+            $uid = (int) $row->user_id;
+            $user = $users->get($uid);
+            if (!$user) {
+                continue;
+            }
+            $rank++;
+            $board[] = [
+                'rank' => $rank,
+                'username' => ApiResponse::decodeLabel($user->username),
+                'avatar' => Avatars::urlFor($uid),
+                'xp' => (int) $row->total_xp,
+                'correctCount' => (int) $row->total_correct,
+                'me' => $viewerId ? $uid === (int) $viewerId : false,
+            ];
+        }
+        return $board;
     }
 
     /**
