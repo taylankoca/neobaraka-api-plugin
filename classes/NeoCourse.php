@@ -41,7 +41,7 @@ class NeoCourse
                     'tr' => 'Cok Degiskenli Kalkulus',
                 ],
                 'blurb' => [
-                    'en' => 'METU style multivariable calculus drills.',
+                    'en' => 'METU-style multivariable calculus drills.',
                     'tr' => 'ODTU tarzi cok degiskenli kalkulus alistirmalari.',
                 ],
                 'chapters' => [
@@ -53,8 +53,8 @@ class NeoCourse
                             'tr' => 'Lagrange carpanlari',
                         ],
                         'blurb' => [
-                            'en' => 'Optimize f subject to g = c using gradients.',
-                            'tr' => 'g = c kisiti altinda f yi gradyanlarla optimize et.',
+                            'en' => 'Optimize \\(f\\) subject to \\(g=c\\) using gradients.',
+                            'tr' => '\\(g=c\\) kisiti altinda \\(f\\) yi gradyanlarla optimize et.',
                         ],
                         'questionCount' => count(self::lessonQuestions('math120-14-3')),
                     ],
@@ -120,12 +120,15 @@ class NeoCourse
             return [];
         }
 
+        // MATH 120 / multivariable calculus: Lagrange multipliers drill.
+        // Convention used here (Stewart-style): maximize/minimize f subject to g = c
+        // via nabla f = lambda nabla g together with the constraint.
         return [
             [
                 'id' => 'lm1',
                 'prompt' => [
-                    'en' => 'Lagrange multipliers are mainly used to…',
-                    'tr' => 'Lagrange carpanlari esas olarak sunun icin kullanilir…',
+                    'en' => 'The method of Lagrange multipliers is used to…',
+                    'tr' => 'Lagrange carpanlari yontemi sunun icin kullanilir…',
                 ],
                 'math' => null,
                 'choices' => [
@@ -134,8 +137,8 @@ class NeoCourse
                         'tr' => 'bir vektor alanini bir yuzey uzerinde integrallemek',
                     ],
                     [
-                        'en' => 'find extrema of f subject to a constraint g = c',
-                        'tr' => 'g = c kisiti altinda f nin ekstremumlarini bulmak',
+                        'en' => 'find extrema of \\(f\\) subject to a constraint \\(g=c\\)',
+                        'tr' => '\\(g=c\\) kisiti altinda \\(f\\) nin ekstremumlarini bulmak',
                     ],
                     [
                         'en' => 'compute the curl of a gradient',
@@ -148,112 +151,112 @@ class NeoCourse
                 ],
                 'correct' => 1,
                 'explain' => [
-                    'en' => 'The method finds candidate max/min of f on the level set g = c.',
-                    'tr' => 'Yontem, g = c duzey kumesi uzerinde f nin aday max/min noktalarini bulur.',
+                    'en' => 'It produces candidate max/min points of \\(f\\) on the constraint set \\(g=c\\).',
+                    'tr' => '\\(g=c\\) kisit kumesi uzerinde \\(f\\) icin aday max/min noktalari uretir.',
                 ],
                 'xp' => 12,
             ],
             [
                 'id' => 'lm2',
                 'prompt' => [
-                    'en' => 'At a constrained extremum (with regular constraint), which relation holds?',
-                    'tr' => 'Duzenli bir kisit altinda ekstremumda hangi baginti gecerlidir?',
+                    'en' => 'If \\((x_0,y_0)\\) is a local extremum of \\(f\\) on \\(g=c\\) and \\(\\nabla g(x_0,y_0)\\neq\\mathbf{0}\\), then there exists \\(\\lambda\\) such that…',
+                    'tr' => '\\((x_0,y_0)\\), \\(g=c\\) uzerinde \\(f\\) nin yerel ekstremumuysa ve \\(\\nabla g(x_0,y_0)\\neq\\mathbf{0}\\) ise, oyle bir \\(\\lambda\\) vardir ki…',
                 ],
                 'math' => '\\nabla f = \\lambda \\nabla g',
                 'choices' => [
                     [
-                        'en' => '\\(\\nabla f = 0\\) and \\(\\nabla g = 0\\) separately',
-                        'tr' => '\\(\\nabla f = 0\\) ve \\(\\nabla g = 0\\) ayri ayri',
+                        'en' => '\\(\\nabla f=\\mathbf{0}\\) and \\(\\nabla g=\\mathbf{0}\\) at that point',
+                        'tr' => 'o noktada \\(\\nabla f=\\mathbf{0}\\) ve \\(\\nabla g=\\mathbf{0}\\)',
                     ],
                     [
-                        'en' => '\\(\\nabla f\\) is parallel to \\(\\nabla g\\), i.e. \\(\\nabla f = \\lambda \\nabla g\\)',
-                        'tr' => '\\(\\nabla f\\), \\(\\nabla g\\) ye paraleldir; yani \\(\\nabla f = \\lambda \\nabla g\\)',
+                        'en' => '\\(\\nabla f\\) is parallel to \\(\\nabla g\\): \\(\\nabla f=\\lambda\\nabla g\\)',
+                        'tr' => '\\(\\nabla f\\), \\(\\nabla g\\) ye paraleldir: \\(\\nabla f=\\lambda\\nabla g\\)',
                     ],
                     [
-                        'en' => '\\(f = g\\) and \\(\\lambda = 1\\)',
-                        'tr' => '\\(f = g\\) ve \\(\\lambda = 1\\)',
+                        'en' => '\\(f=g\\) and \\(\\lambda=1\\)',
+                        'tr' => '\\(f=g\\) ve \\(\\lambda=1\\)',
                     ],
                     [
-                        'en' => '\\(\\mathrm{Hessian}(f) = \\lambda\\,\\mathrm{Hessian}(g)\\)',
-                        'tr' => '\\(\\mathrm{Hessian}(f) = \\lambda\\,\\mathrm{Hessian}(g)\\)',
+                        'en' => 'the Hessians satisfy \\(H_f=\\lambda H_g\\)',
+                        'tr' => 'Hessianlar \\(H_f=\\lambda H_g\\) saglar',
                     ],
                 ],
                 'correct' => 1,
                 'explain' => [
-                    'en' => 'Gradients must be parallel so there is no feasible direction that increases f.',
-                    'tr' => 'Gradyanlar paralel olmali ki f yi artiran uygun bir yon kalmasin.',
+                    'en' => 'Otherwise there would be a feasible tangent direction along which \\(f\\) still increases or decreases.',
+                    'tr' => 'Aksi halde \\(f\\) nin arttigi veya azaldigi uygun bir teget yon kalir.',
                 ],
                 'xp' => 14,
             ],
             [
                 'id' => 'lm3',
                 'prompt' => [
-                    'en' => 'Geometrically, \\(\\nabla f = \\lambda \\nabla g\\) means…',
-                    'tr' => 'Geometrik olarak \\(\\nabla f = \\lambda \\nabla g\\) ne anlama gelir?',
+                    'en' => 'Geometrically, \\(\\nabla f=\\lambda\\nabla g\\) at a point on \\(g=c\\) means…',
+                    'tr' => 'Geometrik olarak, \\(g=c\\) uzerindeki bir noktada \\(\\nabla f=\\lambda\\nabla g\\) demek…',
                 ],
                 'math' => null,
                 'choices' => [
                     [
-                        'en' => 'the level curves of f and g are tangent',
-                        'tr' => 'f ve g nin duzey egrileri tegettir',
+                        'en' => 'the level curve of \\(f\\) through that point is tangent to the constraint curve \\(g=c\\)',
+                        'tr' => 'o noktadan gecen \\(f\\) duzey egrisi, \\(g=c\\) kisit egrisine tegettir',
                     ],
                     [
-                        'en' => 'f and g are orthogonal polynomials',
-                        'tr' => 'f ve g ortogonal polinomlardir',
+                        'en' => '\\(f\\) and \\(g\\) are orthogonal polynomials',
+                        'tr' => '\\(f\\) ve \\(g\\) ortogonal polinomlardir',
                     ],
                     [
-                        'en' => 'the constraint surface has zero curvature',
-                        'tr' => 'kisit yuzeyinin egriligi sifirdir',
+                        'en' => 'the constraint curve has zero curvature',
+                        'tr' => 'kisit egrisinin egriligi sifirdir',
                     ],
                     [
-                        'en' => 'f is constant everywhere',
-                        'tr' => 'f her yerde sabittir',
+                        'en' => '\\(f\\) is constant on the whole plane',
+                        'tr' => '\\(f\\) tum duzlemde sabittir',
                     ],
                 ],
                 'correct' => 0,
                 'explain' => [
-                    'en' => 'Shared normals imply the contours touch; that is the first-order necessary condition.',
-                    'tr' => 'Ortak normaller, konturlarin degdigini gosterir; bu birinci mertebe gerekli kosuldur.',
+                    'en' => 'Equal normals mean the contours touch; that is the first-order necessary condition.',
+                    'tr' => 'Ayni normal, konturlarin degmesi demektir; bu birinci mertebe gerekli kosuldur.',
                 ],
                 'xp' => 12,
             ],
             [
                 'id' => 'lm4',
                 'prompt' => [
-                    'en' => 'Maximize f(x,y)=x+y on x^2+y^2=1. A correct Lagrange setup is…',
-                    'tr' => 'x^2+y^2=1 uzerinde f(x,y)=x+y yi maksimize et. Dogru Lagrange kurulumu…',
+                    'en' => 'Maximize \\(f(x,y)=x+y\\) subject to \\(x^2+y^2=1\\). Which system is the correct Lagrange setup?',
+                    'tr' => '\\(x^2+y^2=1\\) kisiti altinda \\(f(x,y)=x+y\\) yi maksimize et. Dogru Lagrange sistemi hangisi?',
                 ],
-                'math' => 'f(x,y)=x+y,\\quad g(x,y)=x^2+y^2-1',
+                'math' => 'f(x,y)=x+y,\\qquad g(x,y)=x^2+y^2',
                 'choices' => [
                     [
-                        'en' => '\\(\\nabla f=(1,1)\\), \\(\\nabla g=(2x,2y)\\), plus \\(x^2+y^2=1\\)',
-                        'tr' => '\\(\\nabla f=(1,1)\\), \\(\\nabla g=(2x,2y)\\) ve \\(x^2+y^2=1\\)',
+                        'en' => '\\(1=2\\lambda x\\), \\(1=2\\lambda y\\), \\(x^2+y^2=1\\)',
+                        'tr' => '\\(1=2\\lambda x\\), \\(1=2\\lambda y\\), \\(x^2+y^2=1\\)',
                     ],
                     [
-                        'en' => '\\(\\nabla f=(x,y)\\), \\(\\nabla g=(1,1)\\), plus \\(x+y=1\\)',
-                        'tr' => '\\(\\nabla f=(x,y)\\), \\(\\nabla g=(1,1)\\) ve \\(x+y=1\\)',
+                        'en' => '\\(x=\\lambda\\), \\(y=\\lambda\\), \\(x+y=1\\)',
+                        'tr' => '\\(x=\\lambda\\), \\(y=\\lambda\\), \\(x+y=1\\)',
                     ],
                     [
-                        'en' => 'only solve \\(x+y=1\\) with no gradients',
-                        'tr' => 'gradyan olmadan sadece \\(x+y=1\\) coz',
+                        'en' => '\\(1=\\lambda x\\), \\(1=\\lambda y\\), \\(x^2+y^2=0\\)',
+                        'tr' => '\\(1=\\lambda x\\), \\(1=\\lambda y\\), \\(x^2+y^2=0\\)',
                     ],
                     [
-                        'en' => 'set \\(f=g\\) and ignore \\(\\lambda\\)',
-                        'tr' => '\\(f=g\\) yaz ve \\(\\lambda\\) yi yok say',
+                        'en' => 'only \\(x+y=1\\), no gradient equations',
+                        'tr' => 'sadece \\(x+y=1\\); gradyan denklemi yok',
                     ],
                 ],
                 'correct' => 0,
                 'explain' => [
-                    'en' => 'Equate \\((1,1)=\\lambda(2x,2y)\\) and keep the circle constraint.',
-                    'tr' => '\\((1,1)=\\lambda(2x,2y)\\) yaz ve cember kisitini koru.',
+                    'en' => 'With \\(g=x^2+y^2\\) one has \\(\\nabla f=(1,1)\\) and \\(\\nabla g=(2x,2y)\\), so \\((1,1)=\\lambda(2x,2y)\\) plus the circle.',
+                    'tr' => '\\(g=x^2+y^2\\) iken \\(\\nabla f=(1,1)\\) ve \\(\\nabla g=(2x,2y)\\); yani \\((1,1)=\\lambda(2x,2y)\\) ve cember kisiti.',
                 ],
                 'xp' => 16,
             ],
             [
                 'id' => 'lm5',
                 'prompt' => [
-                    'en' => 'For f=x+y on the unit circle, the maximum value is…',
-                    'tr' => 'Birim cember uzerinde f=x+y icin maksimum deger…',
+                    'en' => 'For \\(f(x,y)=x+y\\) on \\(x^2+y^2=1\\), the maximum value is…',
+                    'tr' => '\\(x^2+y^2=1\\) uzerinde \\(f(x,y)=x+y\\) icin maksimum deger…',
                 ],
                 'math' => null,
                 'choices' => [
@@ -264,94 +267,94 @@ class NeoCourse
                 ],
                 'correct' => 2,
                 'explain' => [
-                    'en' => 'From \\((1,1)=\\lambda(2x,2y)\\) one gets \\(x=y\\), so \\(2x^2=1\\) and \\(f=\\sqrt{2}\\) at the outer point.',
-                    'tr' => '\\((1,1)=\\lambda(2x,2y)\\) den \\(x=y\\) gelir; \\(2x^2=1\\) ve distaki noktada \\(f=\\sqrt{2}\\).',
+                    'en' => 'From \\(1=2\\lambda x=2\\lambda y\\) one gets \\(x=y\\). Then \\(2x^2=1\\), so the candidates are \\(\\pm(1/\\sqrt{2},1/\\sqrt{2})\\). At the positive point, \\(f=\\sqrt{2}\\); at the negative point, \\(f=-\\sqrt{2}\\).',
+                    'tr' => '\\(1=2\\lambda x=2\\lambda y\\) den \\(x=y\\) gelir. \\(2x^2=1\\) ile adaylar \\(\\pm(1/\\sqrt{2},1/\\sqrt{2})\\). Pozitif noktada \\(f=\\sqrt{2}\\), negatifte \\(f=-\\sqrt{2}\\).',
                 ],
                 'xp' => 16,
             ],
             [
                 'id' => 'lm6',
                 'prompt' => [
-                    'en' => 'The multiplier \\(\\lambda\\) often represents…',
-                    'tr' => '\\(\\lambda\\) carpani genellikle sunu temsil eder…',
+                    'en' => 'For the problem “optimize \\(f\\) subject to \\(g(x,y)=c\\)” with \\(\\nabla f=\\lambda\\nabla g\\), the multiplier \\(\\lambda\\) measures…',
+                    'tr' => '\\(g(x,y)=c\\) kisiti altinda \\(f\\) yi optimize ederken \\(\\nabla f=\\lambda\\nabla g\\) kullaniliyorsa, \\(\\lambda\\) sunu olcer…',
                 ],
                 'math' => null,
                 'choices' => [
                     [
-                        'en' => 'the volume enclosed by \\(g=c\\)',
-                        'tr' => '\\(g=c\\) nin kapladigi hacmi',
+                        'en' => 'the area enclosed by \\(g=c\\)',
+                        'tr' => '\\(g=c\\) nin kapattigi alani',
                     ],
                     [
-                        'en' => 'how fast the optimal \\(f\\) changes if the constraint constant \\(c\\) moves',
-                        'tr' => 'kisit sabiti \\(c\\) degisince optimal \\(f\\) nin ne kadar hizli degistigini',
+                        'en' => 'the rate of change of the optimal value of \\(f\\) when \\(c\\) changes: \\(\\dfrac{d}{dc}f^*=\\lambda\\)',
+                        'tr' => '\\(c\\) degisirken optimal \\(f\\) degerinin degisim hizini: \\(\\dfrac{d}{dc}f^*=\\lambda\\)',
                     ],
                     [
                         'en' => 'the determinant of the Jacobian of \\(g\\)',
                         'tr' => '\\(g\\) nin Jacobian determinantini',
                     ],
                     [
-                        'en' => 'a Lagrange remainder in Taylor series',
-                        'tr' => 'Taylor serisindeki Lagrange kalanini',
+                        'en' => 'a remainder term in a Taylor expansion',
+                        'tr' => 'Taylor acilimindeki bir kalan terimi',
                     ],
                 ],
                 'correct' => 1,
                 'explain' => [
-                    'en' => 'Sensitivity: \\(df^*/dc\\) relates to \\(\\lambda\\) for many standard setups.',
-                    'tr' => 'Duyarlilik: bircok standart kurulumda \\(df^*/dc\\), \\(\\lambda\\) ile iliskilidir.',
+                    'en' => 'Under this common sign convention, \\(\\lambda\\) is the sensitivity of the optimal value to the constraint level \\(c\\).',
+                    'tr' => 'Bu yaygin isaret uzlasiminda \\(\\lambda\\), optimal degerin kisit seviyesi \\(c\\) ye duyarliligidir.',
                 ],
                 'xp' => 12,
             ],
             [
                 'id' => 'lm7',
                 'prompt' => [
-                    'en' => 'A regularity assumption usually needed is…',
-                    'tr' => 'Genelde gereken duzenlilik varsayimi…',
+                    'en' => 'Which hypothesis is required at the candidate point for the basic Lagrange theorem?',
+                    'tr' => 'Temel Lagrange teoremi icin aday noktada hangi varsayim gerekir?',
                 ],
                 'math' => null,
                 'choices' => [
                     [
-                        'en' => 'f must be linear',
-                        'tr' => 'f lineer olmali',
+                        'en' => '\\(f\\) must be a linear function',
+                        'tr' => '\\(f\\) lineer bir fonksiyon olmali',
                     ],
                     [
-                        'en' => '\\(\\nabla g \\neq 0\\) at the point (constraint qualification)',
-                        'tr' => 'noktada \\(\\nabla g \\neq 0\\) (kisit yeterliligi)',
+                        'en' => '\\(\\nabla g\\neq\\mathbf{0}\\) (constraint qualification)',
+                        'tr' => '\\(\\nabla g\\neq\\mathbf{0}\\) (kisit yeterliligi)',
                     ],
                     [
-                        'en' => 'g must be a polynomial of degree 2',
-                        'tr' => 'g ikinci dereceden polinom olmali',
+                        'en' => '\\(g\\) must be a quadratic polynomial',
+                        'tr' => '\\(g\\) ikinci dereceden bir polinom olmali',
                     ],
                     [
-                        'en' => 'the domain must be discrete',
+                        'en' => 'the domain must be a discrete set',
                         'tr' => 'tanim kumesi ayrik olmali',
                     ],
                 ],
                 'correct' => 1,
                 'explain' => [
-                    'en' => 'If \\(\\nabla g=0\\) the parallel-gradient picture can fail; those points need separate checks.',
-                    'tr' => '\\(\\nabla g=0\\) ise paralel-gradyan resmi bozulabilir; bu noktalar ayri kontrol edilmeli.',
+                    'en' => 'If \\(\\nabla g=\\mathbf{0}\\), the parallel-gradient condition can fail and those points must be checked separately.',
+                    'tr' => '\\(\\nabla g=\\mathbf{0}\\) ise paralel-gradyan kosulu bozulabilir; bu noktalar ayri kontrol edilmelidir.',
                 ],
                 'xp' => 14,
             ],
             [
                 'id' => 'lm8',
                 'prompt' => [
-                    'en' => 'With two constraints \\(g=c\\) and \\(h=d\\) in \\(\\mathbb{R}^3\\), the condition becomes…',
-                    'tr' => '\\(\\mathbb{R}^3\\) te iki kisit \\(g=c\\) ve \\(h=d\\) varken kosul…',
+                    'en' => 'In \\(\\mathbb{R}^3\\), with two independent constraints \\(g=c\\) and \\(h=d\\), the first-order condition is…',
+                    'tr' => '\\(\\mathbb{R}^3\\) te iki bagimsiz kisit \\(g=c\\) ve \\(h=d\\) varken birinci mertebe kosul…',
                 ],
                 'math' => '\\nabla f = \\lambda \\nabla g + \\mu \\nabla h',
                 'choices' => [
                     [
-                        'en' => '\\(\\nabla f\\) must vanish alone',
-                        'tr' => '\\(\\nabla f\\) tek basina sifir olmali',
+                        'en' => '\\(\\nabla f=\\mathbf{0}\\) by itself',
+                        'tr' => 'tek basina \\(\\nabla f=\\mathbf{0}\\)',
                     ],
                     [
                         'en' => '\\(\\nabla f\\) lies in the span of \\(\\nabla g\\) and \\(\\nabla h\\)',
                         'tr' => '\\(\\nabla f\\), \\(\\nabla g\\) ve \\(\\nabla h\\) nin gerdigi uzaydadir',
                     ],
                     [
-                        'en' => 'only \\(\\lambda\\) is used; \\(\\mu\\) is always zero',
-                        'tr' => 'sadece \\(\\lambda\\) kullanilir; \\(\\mu\\) hep sifirdir',
+                        'en' => 'only one multiplier appears; \\(\\mu\\) is always zero',
+                        'tr' => 'tek carpan yeter; \\(\\mu\\) hep sifirdir',
                     ],
                     [
                         'en' => '\\(f=g+h\\)',
@@ -360,8 +363,8 @@ class NeoCourse
                 ],
                 'correct' => 1,
                 'explain' => [
-                    'en' => 'Two multipliers appear; \\(\\nabla f\\) is a linear combination of the constraint gradients.',
-                    'tr' => 'Iki carpan cikar; \\(\\nabla f\\), kisit gradyanlarinin lineer bilesimidir.',
+                    'en' => 'Two multipliers appear: \\(\\nabla f=\\lambda\\nabla g+\\mu\\nabla h\\), provided \\(\\nabla g\\) and \\(\\nabla h\\) are linearly independent.',
+                    'tr' => 'Iki carpan cikar: \\(\\nabla f=\\lambda\\nabla g+\\mu\\nabla h\\); bunun icin \\(\\nabla g\\) ile \\(\\nabla h\\) lineer bagimsiz olmalidir.',
                 ],
                 'xp' => 14,
             ],
