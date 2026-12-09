@@ -86,3 +86,6 @@
     - neobook.php
 1.0.30:
     - 'Move entries between titles with bkz stub and author notice'
+1.0.31:
+    - 'NeoCourse lessons with XP progress and friend boards'
+    - neocourse.php
