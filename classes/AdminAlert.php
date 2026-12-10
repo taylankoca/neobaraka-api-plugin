@@ -57,14 +57,18 @@ class AdminAlert
 
     public static function stats()
     {
-        Cache::forget('nb:stats:members');
-        Cache::forget('nb:stats:entries');
-
         $members = (int) User::whereNotNull('email_verified_at')->count();
         $entries = (int) Entry::count();
 
-        Cache::put('nb:stats:members', $members, 5);
-        Cache::put('nb:stats:entries', $entries, 5);
+        // Cache refresh is best-effort; mail must not depend on it.
+        try {
+            Cache::forget('nb:stats:members');
+            Cache::forget('nb:stats:entries');
+            Cache::put('nb:stats:members', $members, 5);
+            Cache::put('nb:stats:entries', $entries, 5);
+        } catch (\Throwable $e) {
+            \Log::warning('neobaraka admin alert cache: ' . $e->getMessage());
+        }
 
         return ['members' => $members, 'entries' => $entries];
     }
