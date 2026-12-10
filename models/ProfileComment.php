@@ -13,7 +13,7 @@ class ProfileComment extends Model
     use \October\Rain\Database\Traits\Validation;
     use \October\Rain\Database\Traits\SoftDelete;
 
-    protected $dates = ['deleted_at'];
+    protected $dates = ['deleted_at', 'purged_at'];
     public $table = 'livstag_neobaraka_profile_comments';
     public $rules = [];
 

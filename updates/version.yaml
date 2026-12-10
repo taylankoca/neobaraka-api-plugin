@@ -97,3 +97,6 @@
     - verify_remind.php
 1.0.34:
     - 'Email administrators on signup, activation, and first entry'
+1.0.35:
+    - 'Keep purged entries and comments in the database'
+    - purge_keep.php

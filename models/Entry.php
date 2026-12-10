@@ -15,7 +15,7 @@ class Entry extends Model
     use \October\Rain\Database\Traits\SoftDelete;
     use \October\Rain\Database\Traits\Revisionable;
 
-    protected $dates = ['deleted_at'];
+    protected $dates = ['deleted_at', 'purged_at'];
     protected $revisionable = ['content'];
     public $revisionableLimit = 100;
 
