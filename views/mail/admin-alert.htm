@@ -1,0 +1,18 @@
+subject = "{{ subject }}"
+description = "Yöneticiye kayıt / aktivasyon / ilk entry haberi"
+==
+<p>merhaba {{ adminName }},</p>
+<p><strong>{{ event }}</strong></p>
+<p>
+  kullanıcı: @{{ username }} (#{{ userId }})<br>
+  e-posta: {{ email }}
+  {% if entryId %}
+  <br>entry: #{{ entryId }}{% if title %} — {{ title }}{% endif %}
+  {% endif %}
+</p>
+<p>
+  site özeti (sağ üstteki sayaçlar):<br>
+  üyeler: {{ members }}<br>
+  entry: {{ entries }}
+</p>
+<p><a href="{{ url }}">{{ url }}</a></p>

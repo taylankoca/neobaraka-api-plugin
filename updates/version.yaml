@@ -95,3 +95,5 @@
 1.0.33:
     - 'Remind unverified signups after twenty-four hours'
     - verify_remind.php
+1.0.34:
+    - 'Email administrators on signup, activation, and first entry'

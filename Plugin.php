@@ -42,6 +42,7 @@ class Plugin extends PluginBase
             'livstag.neobaraka::mail.reset'  => 'Şifre sıfırlama',
             'livstag.neobaraka::mail.intro'  => 'Stand tanıtım mektubu',
             'livstag.neobaraka::mail.nudge'  => 'Sessiz hatırlatma',
+            'livstag.neobaraka::mail.admin-alert' => 'Yönetici olay bildirimi',
         ];
     }
 }

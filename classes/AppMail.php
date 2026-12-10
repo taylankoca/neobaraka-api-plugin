@@ -100,4 +100,16 @@ class AppMail
             $message->subject('neobaraka');
         });
     }
+
+    public static function sendAdminAlert(User $admin, $subject, array $payload)
+    {
+        $vars = array_merge($payload, [
+            'adminName' => $admin->username,
+            'subject'   => $subject,
+        ]);
+        Mail::send('livstag.neobaraka::mail.admin-alert', $vars, function ($message) use ($admin, $subject) {
+            $message->to($admin->email, $admin->username);
+            $message->subject($subject);
+        });
+    }
 }
