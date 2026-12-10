@@ -24,6 +24,10 @@ class Plugin extends PluginBase
         $schedule->call(function () {
             \Livstag\Neobaraka\Models\IntroMail::sendDue();
         })->everyMinute();
+
+        $schedule->call(function () {
+            \Livstag\Neobaraka\Classes\NotifReminder::sendDue();
+        })->everyFiveMinutes();
     }
 
     public function registerMailTemplates()
@@ -32,6 +36,7 @@ class Plugin extends PluginBase
             'livstag.neobaraka::mail.verify' => 'Kayıt e-posta doğrulama',
             'livstag.neobaraka::mail.reset'  => 'Şifre sıfırlama',
             'livstag.neobaraka::mail.intro'  => 'Stand tanıtım mektubu',
+            'livstag.neobaraka::mail.nudge'  => 'Sessiz hatırlatma',
         ];
     }
 }

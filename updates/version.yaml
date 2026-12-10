@@ -89,3 +89,6 @@
 1.0.31:
     - 'NeoCourse lessons with XP progress and friend boards'
     - neocourse.php
+1.0.32:
+    - 'Quiet email nudge for unread notices after three hours'
+    - notif_remind.php

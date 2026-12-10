@@ -76,4 +76,16 @@ class AppMail
             $message->subject('neobaraka — giriş şifren');
         });
     }
+
+    public static function sendNudge(User $user)
+    {
+        $url = self::introUrl();
+        Mail::send('livstag.neobaraka::mail.nudge', [
+            'username' => $user->username,
+            'url'      => $url,
+        ], function ($message) use ($user) {
+            $message->to($user->email, $user->username);
+            $message->subject('neobaraka');
+        });
+    }
 }
