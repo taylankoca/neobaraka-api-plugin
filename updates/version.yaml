@@ -100,3 +100,6 @@
 1.0.35:
     - 'Keep purged entries and comments in the database'
     - purge_keep.php
+1.0.36:
+    - 'Wall comments get votes, favorites, and revision history like entries'
+    - profile_comment_actions.php
