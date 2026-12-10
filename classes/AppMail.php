@@ -32,6 +32,18 @@ class AppMail
         });
     }
 
+    public static function sendVerifyRemind(User $user, $rawToken)
+    {
+        $url = self::frontendUrl() . '/dogrula/' . rawurlencode($rawToken);
+        Mail::send('livstag.neobaraka::mail.verify-remind', [
+            'username' => $user->username,
+            'url'      => $url,
+        ], function ($message) use ($user) {
+            $message->to($user->email, $user->username);
+            $message->subject('neobaraka — kayıt yarım kaldı');
+        });
+    }
+
     public static function sendReset(User $user, $rawToken)
     {
         $url = self::frontendUrl() . '/sifre/' . rawurlencode($rawToken);
